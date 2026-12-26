@@ -26,77 +26,157 @@ export function TeaThingsAnatomy() {
         </p>
       </div>
 
+      {/* ピン座標（26/58, 54/42, 72/46, 44/84）に厳密に合わせた精細図解 */}
       <div className="relative w-full aspect-[16/11] rounded-xl overflow-hidden bg-white border border-[#B2D8DC] shadow-xs">
         <svg
           viewBox="0 0 800 550"
           className="w-full h-full block"
           role="img"
-          aria-label="ティーテーブル周囲の4つの機能要素の図解"
+          aria-label="ティーテーブル周囲の4つの機能要素。透かし彫りの立ち上がり縁、無取っ手の中国磁器茶碗、保温用アルコールランプ付き銀ケトル、鍵穴金具付き茶箱。"
         >
           <defs>
-            <linearGradient id="anatomy-bg-fm" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="anatomy-bg-fine" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#E6F3F5" />
               <stop offset="68%" stopColor="#FAF8F5" />
-              <stop offset="100%" stopColor="#F0E9DE" />
+              <stop offset="100%" stopColor="#EEE5D9" />
+            </linearGradient>
+            <linearGradient id="silver-kettle" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#B8C8CC" />
+              <stop offset="35%" stopColor="#FFFFFF" />
+              <stop offset="65%" stopColor="#DCE8EB" />
+              <stop offset="100%" stopColor="#94A8AD" />
+            </linearGradient>
+            <linearGradient id="mahogany-top" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#9E7158" />
+              <stop offset="100%" stopColor="#6E4B3A" />
             </linearGradient>
           </defs>
 
-          <rect width="800" height="550" fill="url(#anatomy-bg-fm)" />
-          <ellipse cx="400" cy="492" rx="280" ry="30" fill="#6E4B3A" opacity="0.08" />
+          <rect width="800" height="550" fill="url(#anatomy-bg-fine)" />
+          {/* 羽目板の背景線 */}
+          <line x1="0" y1="360" x2="800" y2="360" stroke="#D7E2E4" strokeWidth="1.5" />
+          {/* 床影 */}
+          <ellipse cx="400" cy="498" rx="300" ry="30" fill="#6E4B3A" opacity="0.09" />
 
-          <rect x="196" y="348" width="20" height="136" fill="#7D563F" stroke="#4F3424" strokeWidth="2" />
-          <rect x="584" y="348" width="20" height="136" fill="#7D563F" stroke="#4F3424" strokeWidth="2" />
-          <rect x="216" y="424" width="368" height="12" fill="#6E4B3A" stroke="#4F3424" strokeWidth="1.5" />
-
-          <rect x="148" y="302" width="504" height="46" rx="6" fill="#8C624C" stroke="#4F3424" strokeWidth="2.4" />
-          <rect x="148" y="274" width="504" height="30" fill="none" stroke="#1E6F7A" strokeWidth="2.4" />
+          {/* === チッペンデール風チャイナテーブル本体＋ピン1: 立ち上がり縁 (x=208, y=319) === */}
+          {/* 彫刻猫脚＆曲線貫 */}
+          <path d="M 192 346 C 174 398 206 446 188 486 L 204 486 C 218 446 202 398 214 346 Z" fill="#6E4B3A" stroke="#3D291E" strokeWidth="2" />
+          <path d="M 608 346 C 626 398 594 446 612 486 L 596 486 C 582 446 598 398 586 346 Z" fill="#6E4B3A" stroke="#3D291E" strokeWidth="2" />
+          <path d="M 206 436 Q 400 396 594 436" fill="none" stroke="#6E4B3A" strokeWidth="7" />
+          {/* 幕板と隅飾り */}
+          <rect x="148" y="334" width="504" height="16" rx="3" fill="#5E3E2F" stroke="#3D291E" strokeWidth="2" />
+          <path d="M 192 350 Q 222 350 226 372" fill="none" stroke="#6E4B3A" strokeWidth="3.5" />
+          <path d="M 608 350 Q 578 350 574 372" fill="none" stroke="#6E4B3A" strokeWidth="3.5" />
+          {/* マホガニー天板 */}
+          <polygon points="164,292 636,292 652,334 148,334" fill="url(#mahogany-top)" stroke="#3D291E" strokeWidth="2.2" />
+          {/* 四辺の透かし彫り立ち上がり縁（Gallery / Frets） */}
+          <rect x="148" y="294" width="504" height="28" fill="#FAF5EE" fillOpacity="0.28" stroke="#1E6F7A" strokeWidth="2.4" />
           {Array.from({ length: 24 }).map((_, i) => (
-            <rect key={i} x={160 + i * 20} y="279" width="12" height="20" fill="none" stroke="#5FA8B0" strokeWidth="1.6" />
+            <g key={i}>
+              <rect x={160 + i * 20} y="299" width="12" height="18" fill="none" stroke="#5FA8B0" strokeWidth="1.5" />
+              <line x1={160 + i * 20} y1="299" x2={172 + i * 20} y2="317" stroke="#5FA8B0" strokeWidth="0.9" />
+            </g>
           ))}
-          <rect x="180" y="294" width="440" height="10" rx="3" fill="#F5F0E8" stroke="#A89685" strokeWidth="1.2" />
+          {/* 給仕盆（トレイ） */}
+          <ellipse cx="426" cy="300" rx="200" ry="12" fill="#E9F3F5" stroke="#1E6F7A" strokeWidth="1.4" />
 
+          {/* 左脇：朱泥／磁器の急須とスロップ・ボウル＋スプーン皿（実作品の茶器構成） */}
           <g>
-            <ellipse cx="432" cy="272" rx="58" ry="12" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="2" />
-            <path d="M 398 220 C 400 258 414 270 432 270 C 450 270 464 258 466 220 Z" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="2.4" />
-            <ellipse cx="432" cy="220" rx="34" ry="8" fill="#E2F2F4" stroke="#1E6F7A" strokeWidth="1.8" />
-            <path d="M 404 242 Q 432 252 460 242" fill="none" stroke="#5FA8B0" strokeWidth="1.8" strokeDasharray="4 3" />
+            {/* スロップ・ボウル */}
+            <path d="M 190 258 C 192 284 206 294 226 294 C 246 294 260 284 262 258 Z" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.8" />
+            <ellipse cx="226" cy="258" rx="36" ry="7" fill="#E2F2F4" stroke="#1E6F7A" strokeWidth="1.4" />
+            {/* 急須（ティーポット） */}
+            <ellipse cx="308" cy="258" rx="38" ry="30" fill="#D98B68" stroke="#6E4B3A" strokeWidth="2" />
+            <path d="M 272 256 Q 248 242 246 222" fill="none" stroke="#6E4B3A" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M 342 242 Q 366 254 344 272" fill="none" stroke="#6E4B3A" strokeWidth="4.5" strokeLinecap="round" />
+            <ellipse cx="308" cy="228" rx="18" ry="5" fill="#C47452" stroke="#6E4B3A" strokeWidth="1.5" />
+            <circle cx="308" cy="220" r="5" fill="#6E4B3A" />
+            {/* 小皿とスプーン */}
+            <ellipse cx="348" cy="294" rx="28" ry="7" fill="#DCE8EB" stroke="#14525B" strokeWidth="1.2" />
+            <line x1="330" y1="294" x2="362" y2="294" stroke="#809499" strokeWidth="2" />
           </g>
 
+          {/* === ピン2: 小容量・無取っ手の中国磁器カップ (x=432, y=231) === */}
           <g>
-            <ellipse cx="290" cy="248" rx="36" ry="30" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="2" />
-            <path d="M 254 246 Q 232 232 228 214" fill="none" stroke="#1E6F7A" strokeWidth="4" strokeLinecap="round" />
-            <path d="M 324 234 Q 344 246 324 260" fill="none" stroke="#1E6F7A" strokeWidth="3.5" />
-            <ellipse cx="290" cy="218" rx="18" ry="5" fill="#E2F2F4" stroke="#1E6F7A" strokeWidth="1.5" />
+            {/* 受け皿（ソーサー） */}
+            <ellipse cx="432" cy="292" rx="64" ry="13" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="2" />
+            <ellipse cx="432" cy="290" rx="46" ry="8" fill="#E2F2F4" stroke="#5FA8B0" strokeWidth="1" />
+            {/* 小椀（取っ手なし） */}
+            <path
+              d="M 392 224 C 394 268 410 288 432 288 C 454 288 470 268 472 224 Z"
+              fill="#FFFFFF"
+              stroke="#1E6F7A"
+              strokeWidth="2.4"
+            />
+            {/* 青絵唐草文様バンド */}
+            <path d="M 396 242 Q 432 252 468 242" fill="none" stroke="#1E6F7A" strokeWidth="2" />
+            <path d="M 400 256 Q 416 264 432 256 Q 448 264 464 256" fill="none" stroke="#5FA8B0" strokeWidth="1.8" />
+            <path d="M 408 274 Q 432 280 456 274" fill="none" stroke="#1E6F7A" strokeWidth="1.4" />
+            {/* 口縁 */}
+            <ellipse cx="432" cy="224" rx="40" ry="9" fill="#E2F2F4" stroke="#1E6F7A" strokeWidth="1.8" />
+            <ellipse cx="432" cy="225" rx="33" ry="6" fill="#B87D52" opacity="0.55" />
+            {/* 湯気 */}
+            <path d="M 418 210 Q 412 192 420 176 M 440 208 Q 448 188 438 172" fill="none" stroke="#5FA8B0" strokeWidth="2" opacity="0.55" strokeLinecap="round" />
           </g>
 
+          {/* === ピン3: 保温用アルコールランプ＆銀ケトル (x=576, y=253) === */}
           <g>
-            <rect x="546" y="268" width="60" height="22" rx="4" fill="#D5E4E7" stroke="#14525B" strokeWidth="2" />
-            <ellipse cx="576" cy="264" rx="12" ry="7" fill="#FFE094" stroke="#8C624C" strokeWidth="1.5" />
-            <ellipse cx="576" cy="214" rx="44" ry="38" fill="#E4EFF1" stroke="#14525B" strokeWidth="2.4" />
-            <path d="M 538 190 Q 576 142 614 190" fill="none" stroke="#14525B" strokeWidth="4" />
-            <path d="M 618 210 Q 642 198 646 184" fill="none" stroke="#14525B" strokeWidth="4.5" strokeLinecap="round" />
-            <ellipse cx="560" cy="202" rx="10" ry="18" fill="#FFFFFF" opacity="0.78" transform="rotate(-18 560 202)" />
+            {/* 三脚スタンド */}
+            <path d="M 544 268 L 536 296 M 608 268 L 616 296 M 576 274 L 576 296" stroke="#14525B" strokeWidth="4" strokeLinecap="round" />
+            <ellipse cx="576" cy="268" rx="36" ry="7" fill="#D5E4E7" stroke="#14525B" strokeWidth="1.8" />
+            {/* アルコールランプ皿と炎 */}
+            <rect x="556" y="282" width="40" height="12" rx="3" fill="#B8C8CC" stroke="#14525B" strokeWidth="1.5" />
+            <ellipse cx="576" cy="276" rx="10" ry="9" fill="#FFE094" stroke="#C9733C" strokeWidth="1.2" />
+            <ellipse cx="576" cy="278" rx="5" ry="5" fill="#FFF8DC" />
+            {/* 銀ケトル本体（金属グラデーション） */}
+            <ellipse cx="576" cy="226" rx="46" ry="38" fill="url(#silver-kettle)" stroke="#14525B" strokeWidth="2.4" />
+            {/* 刻み模様帯 */}
+            <path d="M 532 232 Q 576 244 620 232" fill="none" stroke="#809499" strokeWidth="1.2" />
+            {/* 蓋とつまみ */}
+            <ellipse cx="576" cy="190" rx="22" ry="6" fill="#E4EFF1" stroke="#14525B" strokeWidth="1.5" />
+            <circle cx="576" cy="180" r="5" fill="#14525B" />
+            {/* 上吊りハンドル */}
+            <path d="M 536 198 Q 576 138 616 198" fill="none" stroke="#14525B" strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M 558 168 Q 576 164 594 168" fill="none" stroke="#3D291E" strokeWidth="6" strokeLinecap="round" />
+            {/* S字注口 */}
+            <path d="M 620 226 Q 646 218 654 196 Q 658 188 666 192" fill="none" stroke="#14525B" strokeWidth="6" strokeLinecap="round" />
+            {/* 強い光沢ハイライト */}
+            <ellipse cx="556" cy="212" rx="10" ry="18" fill="#FFFFFF" opacity="0.82" transform="rotate(-18 556 212)" />
           </g>
 
+          {/* === ピン4: 正面に鍵穴金具を備えたボンベ茶箱 (x=352, y=462) === */}
           <g>
-            <rect x="272" y="408" width="160" height="82" rx="6" fill="#6E4B3A" stroke="#3D291E" strokeWidth="2.4" />
-            <line x1="272" y1="430" x2="432" y2="430" stroke="#3D291E" strokeWidth="2" />
-            <rect x="336" y="422" width="32" height="30" rx="5" fill="#E8C988" stroke="#6E4B3A" strokeWidth="1.6" />
-            <circle cx="352" cy="434" r="4" fill="#2B211B" />
-            <path d="M 350 436 L 348 446 L 356 446 L 354 436 Z" fill="#2B211B" />
+            {/* 渦巻き猫脚 */}
+            <path d="M 272 486 Q 260 494 266 502 Q 278 500 284 486" fill="#6E4B3A" stroke="#3D291E" strokeWidth="1.6" />
+            <path d="M 432 486 Q 444 494 438 502 Q 426 500 420 486" fill="#6E4B3A" stroke="#3D291E" strokeWidth="1.6" />
+            {/* ボンベ曲線胴 */}
+            <path
+              d="M 276 420 C 262 444 282 470 268 486 L 436 486 C 422 470 442 444 428 420 Z"
+              fill="#6E4B3A"
+              stroke="#3D291E"
+              strokeWidth="2.4"
+            />
+            {/* 段付きの蓋と真鍮取っ手 */}
+            <polygon points="274,420 288,402 416,402 430,420" fill="#8C624C" stroke="#3D291E" strokeWidth="2" />
+            <path d="M 332 402 Q 352 384 372 402" fill="none" stroke="#E8C988" strokeWidth="3.5" />
+            {/* 装飾真鍮鍵穴金具（エスカッション） */}
+            <path d="M 336 426 Q 352 420 368 426 L 364 462 Q 352 472 340 462 Z" fill="#E8C988" stroke="#5A3C2B" strokeWidth="1.6" />
+            <circle cx="352" cy="442" r="4.5" fill="#2B211B" />
+            <path d="M 349.5 444 L 348 456 L 356 456 L 354.5 444 Z" fill="#2B211B" />
           </g>
 
-          <text x="228" y="376" textAnchor="start" fill="#4F3424" fontSize="12" fontWeight="600">
-            立ち上がりの縁
+          {/* わかりやすい案内ラベル */}
+          <text x="190" y="378" textAnchor="start" fill="#4F3424" fontSize="12.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3.5">
+            立ち上がり縁（Gallery）
           </text>
-          <text x="432" y="160" textAnchor="middle" fill="#14525B" fontSize="12" fontWeight="600">
-            中国磁器（取っ手なし）
+          <text x="432" y="158" textAnchor="middle" fill="#14525B" fontSize="12.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3.5">
+            中国磁器（無取っ手）
           </text>
-          <text x="576" y="138" textAnchor="middle" fill="#14525B" fontSize="12" fontWeight="600">
+          <text x="576" y="132" textAnchor="middle" fill="#14525B" fontSize="12.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3.5">
             銀ケトル・保温ランプ
           </text>
-          <text x="444" y="458" fill="#4F3424" fontSize="12" fontWeight="600">
-            鍵付き茶箱
+          <text x="452" y="458" fill="#4F3424" fontSize="12.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3.5">
+            鍵付き茶箱（Tea Chest）
           </text>
         </svg>
 

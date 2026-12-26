@@ -39,6 +39,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     title: '茶話指月集',
     year: '1701年刊',
     publicationInfo: '熊倉功夫校注『山上宗二記 付 茶話指月集』岩波書店〈岩波文庫〉、2006年',
+    url: 'https://kokusho.nijl.ac.jp/biblio/100160597',
     licenseMode: 'text_only',
   },
   {
@@ -75,7 +76,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     year: '1791年刊',
     publicationInfo: '東都：須原屋市兵衛／国立国会図書館デジタルコレクション所蔵',
     repositoryOrId: '請求記号 840-52 / info:ndljp/pid/2563684 (第35コマ)',
-    url: 'https://dl.ndl.go.jp/pid/2563684',
+    url: 'https://dl.ndl.go.jp/pid/2563684/1/35',
     licenseMode: 'embed_pd_cc0',
   },
   {
@@ -88,7 +89,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     year: '1787年刊',
     publicationInfo: '京：桝屋市兵衛／大坂：丹波屋傳兵衛／国文学研究資料館「国書データベース」',
     repositoryOrId: '書誌ID: 300131208 / DOI: 10.20730/300131208 (第14コマ)',
-    url: 'https://kokusho.nijl.ac.jp/biblio/300131208',
+    url: 'https://kokusho.nijl.ac.jp/biblio/300131208/14',
     licenseMode: 'embed_pd_cc0',
   },
   {
@@ -126,6 +127,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     title: 'The Spectator (Nos. 4, 10, 158, 323, 328)',
     year: '1711–1712',
     publicationInfo: 'Henry Morley (ed.), London: George Routledge and Sons, 1891 (cf. Donald F. Bond ed., Oxford, 1965)',
+    url: 'https://www.gutenberg.org/files/12030/12030-h/12030-h.htm',
     licenseMode: 'text_only',
   },
   {
@@ -290,6 +292,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     title: '十八世紀前半のイギリス市民階級における茶文化―生活の変化と人々の受容―',
     year: '2018',
     publicationInfo: '『歴史研究』第64号、167–190頁',
+    url: 'https://aue.repo.nii.ac.jp/records/6362',
     licenseMode: 'text_only',
   },
   {
@@ -301,6 +304,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     title: 'コーヒーハウスの権力論―18世紀イギリス公共圏と小説の誕生―',
     year: '2008',
     publicationInfo: '『人文研究』（小樽商科大学）第115輯、259–272頁',
+    url: 'https://barrel.repo.nii.ac.jp/record/643/files/YOSIDA.pdf',
     licenseMode: 'text_only',
   },
   {
@@ -378,6 +382,7 @@ export const ARCHIVE_SOURCES: ArchiveSource[] = [
     title: 'Cultivating Femininity: Women and Tea Culture in Edo and Meiji Japan',
     year: '2018',
     publicationInfo: "Honolulu: University of Hawai'i Press",
+    url: 'https://scholarspace.manoa.hawaii.edu/items/a3bff98e-c036-40a2-a2e6-f325cb1352b3',
     licenseMode: 'text_only',
   },
   {

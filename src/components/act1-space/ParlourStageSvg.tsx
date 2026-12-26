@@ -13,10 +13,10 @@ export function ParlourStageSvg() {
   const londonMirrorOverall = WEATHERILL_SUPPLEMENTAL_FACTS.londonMirrorRateOverall;
 
   const chairs = [
-    { id: 'c1', back: { x: 112, y: 120, r: 0 }, front: { x: 222, y: 112, r: 22 } },
-    { id: 'c2', back: { x: 112, y: 168, r: 0 }, front: { x: 214, y: 166, r: -18 } },
-    { id: 'c3', back: { x: 468, y: 118, r: 0 }, front: { x: 382, y: 112, r: -20 } },
-    { id: 'c4', back: { x: 468, y: 168, r: 0 }, front: { x: 388, y: 168, r: 18 } },
+    { id: 'c1', back: { x: 118, y: 116, r: 90 }, front: { x: 228, y: 112, r: 68 } },
+    { id: 'c2', back: { x: 118, y: 174, r: 90 }, front: { x: 224, y: 178, r: 112 } },
+    { id: 'c3', back: { x: 516, y: 116, r: -90 }, front: { x: 412, y: 112, r: -68 } },
+    { id: 'c4', back: { x: 516, y: 174, r: -90 }, front: { x: 416, y: 178, r: -112 } },
   ];
 
   return (
@@ -66,108 +66,159 @@ export function ParlourStageSvg() {
         </button>
       </div>
 
+      {/* 18世紀ジョージアン様式パーラーの精細平面SVG */}
       <div className="rounded-xl bg-white border border-[#B2D8DC] p-3 sm:p-4 shadow-xs">
         <svg
-          viewBox="0 0 600 280"
+          viewBox="0 0 640 310"
           className="w-full h-auto block"
           role="img"
-          aria-label="18世紀イギリスの中流住宅パーラー平面図。大きな窓、鏡、暖炉、動かせるティーテーブルと茶箱。"
+          aria-label="18世紀イギリスの中流住宅パーラー平面図。板張り床と絨毯、上げ下げ窓とカーテン、石造暖炉、金縁の壁面鏡と燭台、隅棚、可動式ティーテーブル、背もたれ付き椅子4脚、茶箱、台所扉。"
         >
           <defs>
-            <linearGradient id="fm-daylight-cone" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#BFE3E7" stopOpacity="0.6" />
+            <pattern id="uk-floor-planks" width="32" height="22" patternUnits="userSpaceOnUse">
+              <rect width="32" height="22" fill="#FBF8F3" />
+              <line x1="0" y1="11" x2="32" y2="11" stroke="#ECE3D7" strokeWidth="0.7" />
+              <line x1="0" y1="22" x2="32" y2="22" stroke="#ECE3D7" strokeWidth="0.7" />
+              <line x1="16" y1="0" x2="16" y2="11" stroke="#ECE3D7" strokeWidth="0.5" />
+              <line x1="6" y1="11" x2="6" y2="22" stroke="#ECE3D7" strokeWidth="0.5" />
+            </pattern>
+            <linearGradient id="fm-daylight-cone2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#BFE3E7" stopOpacity="0.65" />
               <stop offset="100%" stopColor="#E2F2F4" stopOpacity="0" />
             </linearGradient>
-            <radialGradient id="fm-hearth-focus" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="#A66A43" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#A66A43" stopOpacity="0" />
+            <radialGradient id="fm-hearth-focus2" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#C9733C" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#C9733C" stopOpacity="0" />
             </radialGradient>
-            <radialGradient id="fm-tea-focus" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="#5FA8B0" stopOpacity="0.32" />
+            <radialGradient id="fm-tea-focus2" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#5FA8B0" stopOpacity="0.34" />
               <stop offset="100%" stopColor="#5FA8B0" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          <rect x="66" y="42" width="468" height="196" rx="4" fill="#FCFBF8" stroke="#6E4B3A" strokeWidth="2" />
-          <line x1="66" y1="90" x2="534" y2="90" stroke="#EBE3D8" strokeWidth="0.7" />
-          <line x1="66" y1="138" x2="534" y2="138" stroke="#EBE3D8" strokeWidth="0.7" />
-          <line x1="66" y1="186" x2="534" y2="186" stroke="#EBE3D8" strokeWidth="0.7" />
+          {/* 外壁と板張り床 */}
+          <rect x="64" y="42" width="512" height="218" rx="4" fill="#E8DED2" stroke="#6E4B3A" strokeWidth="2.4" />
+          <rect x="74" y="52" width="492" height="198" fill="url(#uk-floor-planks)" stroke="#A89685" strokeWidth="1" />
 
-          {/* 大きな窓 */}
-          <rect x="176" y="34" width="248" height="14" rx="2" fill="#B2D8DC" stroke="#1E6F7A" strokeWidth="1.6" />
-          <line x1="238" y1="34" x2="238" y2="48" stroke="#1E6F7A" strokeWidth="1" />
-          <line x1="300" y1="34" x2="300" y2="48" stroke="#1E6F7A" strokeWidth="1" />
-          <line x1="362" y1="34" x2="362" y2="48" stroke="#1E6F7A" strokeWidth="1" />
-          <text x="300" y="24" textAnchor="middle" fill="#14525B" fontSize="10.5" fontWeight="600">
-            大きなガラス窓（明るい自然光）
-          </text>
+          {/* 中央の織物絨毯（オリエンタル・ラグの縁文様） */}
+          <g>
+            <rect x="196" y="88" width="248" height="122" rx="3" fill="#F4EDE5" stroke="#8C624C" strokeWidth="2.2" />
+            <rect x="206" y="98" width="228" height="102" fill="none" stroke="#1E6F7A" strokeWidth="1.2" strokeDasharray="4 3" />
+            <ellipse cx="320" cy="149" rx="52" ry="26" fill="none" stroke="#8C624C" strokeWidth="0.9" opacity="0.55" />
+          </g>
 
-          <polygon points="184,48 416,48 468,188 132,188" fill="url(#fm-daylight-cone)" />
+          {/* 大型上げ下げ窓（サッシュウィンドウ）＋左右ドレープカーテン */}
+          <g>
+            <rect x="194" y="36" width="252" height="18" rx="2" fill="#C4E4E8" stroke="#1E6F7A" strokeWidth="1.8" />
+            {[257, 320, 383].map((x) => (
+              <line key={x} x1={x} y1="36" x2={x} y2="54" stroke="#1E6F7A" strokeWidth="1.2" />
+            ))}
+            <line x1="194" y1="45" x2="446" y2="45" stroke="#FFFFFF" strokeWidth="1.4" />
+            {/* ドレープカーテン */}
+            <path d="M 184 52 Q 204 60 220 52 L 214 66 Q 198 62 184 68 Z" fill="#1E6F7A" opacity="0.82" />
+            <path d="M 456 52 Q 436 60 420 52 L 426 66 Q 442 62 456 68 Z" fill="#1E6F7A" opacity="0.82" />
+            <text x="320" y="24" textAnchor="middle" fill="#14525B" fontSize="10.5" fontWeight="700">
+              大型上げ下げ窓＋カーテン（明るい自然光）
+            </text>
+          </g>
 
-          {/* 暖炉 */}
-          <rect x="56" y="106" width="22" height="72" rx="2" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.4" />
-          <rect x="74" y="122" width="12" height="40" fill="#D98B56" fillOpacity={isFrontStage ? 0.3 : 0.9} />
-          <text x="38" y="146" textAnchor="middle" fill="#6E4B3A" fontSize="9.5" fontWeight="600" transform="rotate(-90 38 146)">
-            暖炉
-          </text>
+          {/* 窓から差し込む光 */}
+          <polygon points="200,54 440,54 494,200 146,200" fill="url(#fm-daylight-cone2)" />
 
-          {/* 壁面鏡 */}
-          <rect x="525" y="102" width="14" height="80" rx="2" fill="#D5ECEF" stroke="#5FA8B0" strokeWidth="2.4" />
-          <text x="560" y="146" textAnchor="middle" fill="#14525B" fontSize="9.5" fontWeight="600" transform="rotate(90 560 146)">
-            壁面鏡（反射）
-          </text>
+          {/* 左壁：石造マントルピース＆炉床（暖炉） */}
+          <g>
+            <rect x="56" y="102" width="26" height="90" rx="2" fill="#CFC4B8" stroke="#6E4B3A" strokeWidth="1.8" />
+            <rect x="74" y="116" width="20" height="62" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.2" />
+            {/* 炉格子 */}
+            <rect x="82" y="124" width="12" height="46" fill="#3B2B23" />
+            <motion.ellipse
+              cx="88"
+              cy="147"
+              rx="6"
+              ry="14"
+              fill="#F2A45A"
+              initial={false}
+              animate={{ opacity: isFrontStage ? 0.25 : 0.92, scaleY: isFrontStage ? 0.7 : 1 }}
+              transition={{ duration: 0.45 }}
+              style={{ transformOrigin: '88px 147px' }}
+            />
+            <text x="38" y="147" textAnchor="middle" fill="#6E4B3A" fontSize="9.5" fontWeight="700" transform="rotate(-90 38 147)">
+              石造暖炉
+            </text>
+          </g>
 
-          {/* 隅棚 */}
-          <polygon points="534,42 494,42 534,82" fill="#F5F0E8" stroke="#8C624C" strokeWidth="1.2" />
-          <text x="506" y="59" textAnchor="middle" fill="#6E4B3A" fontSize="7.5" fontWeight="600">
-            隅棚
-          </text>
+          {/* 右壁：金縁壁面鏡（ピアグラス）＋左右の燭台 */}
+          <g>
+            <rect x="562" y="98" width="16" height="96" rx="2" fill="#D5ECEF" stroke="#8C624C" strokeWidth="2.4" />
+            <line x1="566" y1="104" x2="566" y2="188" stroke="#FFFFFF" strokeWidth="2" />
+            <circle cx="560" cy="92" r="3.5" fill="#E8C988" stroke="#8C624C" strokeWidth="1" />
+            <circle cx="560" cy="200" r="3.5" fill="#E8C988" stroke="#8C624C" strokeWidth="1" />
+            <text x="602" y="146" textAnchor="middle" fill="#14525B" fontSize="9.5" fontWeight="700" transform="rotate(90 602 146)">
+              壁面鏡・燭台
+            </text>
+          </g>
 
-          {/* 台所扉 */}
-          <line x1="254" y1="238" x2="346" y2="238" stroke="#FFFFFF" strokeWidth="4" />
-          <path d="M 254 238 A 42 42 0 0 1 296 196" fill="none" stroke="#8C624C" strokeWidth="1" strokeDasharray="3 3" />
-          <text x="300" y="256" textAnchor="middle" fill="#5E5148" fontSize="9.5">
-            台所へ続く扉（お湯を運ぶ動線）
-          </text>
+          {/* 右上隅：コーナー・チャイナ・カップボード（白磁陳列棚） */}
+          <g>
+            <polygon points="566,52 518,52 566,100" fill="#F5F0E8" stroke="#8C624C" strokeWidth="1.5" />
+            <circle cx="548" cy="64" r="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+            <circle cx="556" cy="76" r="3.5" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+            <text x="536" y="76" textAnchor="end" fill="#6E4B3A" fontSize="7.5" fontWeight="600">
+              磁器棚
+            </text>
+          </g>
 
+          {/* 下壁：台所へ通じる開き戸 */}
+          <g>
+            <line x1="274" y1="258" x2="366" y2="258" stroke="#FFFFFF" strokeWidth="6" />
+            <path d="M 274 252 A 44 44 0 0 1 318 208" fill="none" stroke="#8C624C" strokeWidth="1.1" strokeDasharray="3 3" />
+            <line x1="274" y1="252" x2="318" y2="252" stroke="#6E4B3A" strokeWidth="2.4" />
+            <text x="320" y="276" textAnchor="middle" fill="#5E5148" fontSize="9.5">
+              台所へ続く扉（お湯を運ぶ動線）
+            </text>
+          </g>
+
+          {/* 焦点ハイライト */}
           <motion.circle
-            cx="94"
-            cy="142"
-            r="58"
-            fill="url(#fm-hearth-focus)"
+            cx="106"
+            cy="147"
+            r="60"
+            fill="url(#fm-hearth-focus2)"
             stroke="#8C624C"
             strokeWidth="1.6"
             strokeDasharray="4 4"
             initial={false}
             animate={{ opacity: isFrontStage ? 0.14 : 1, scale: isFrontStage ? 0.72 : 1 }}
             transition={{ duration: 0.55 }}
-            style={{ transformOrigin: '94px 142px' }}
+            style={{ transformOrigin: '106px 147px' }}
           />
           <motion.circle
-            cx="300"
-            cy="140"
-            r="74"
-            fill="url(#fm-tea-focus)"
+            cx="320"
+            cy="148"
+            r="78"
+            fill="url(#fm-tea-focus2)"
             stroke="#1E6F7A"
             strokeWidth="1.8"
             strokeDasharray="5 4"
             initial={false}
             animate={{ opacity: isFrontStage ? 1 : 0, scale: isFrontStage ? 1 : 0.6 }}
             transition={{ duration: 0.55 }}
-            style={{ transformOrigin: '300px 140px' }}
+            style={{ transformOrigin: '320px 148px' }}
           />
 
+          {/* 光の反射ライン */}
           <motion.path
-            d="M 300 48 L 300 132 L 525 142 L 320 144"
+            d="M 320 54 L 320 138 L 562 146 L 348 152"
             fill="none"
             stroke="#5FA8B0"
             strokeWidth="1.6"
             strokeDasharray="4 4"
             initial={false}
-            animate={{ opacity: isFrontStage ? 0.95 : 0.25 }}
+            animate={{ opacity: isFrontStage ? 0.95 : 0.2 }}
             transition={{ duration: 0.45 }}
           />
 
+          {/* 背もたれ付きジョージアン様式椅子 4脚 */}
           {chairs.map((chair) => (
             <motion.g
               key={chair.id}
@@ -179,42 +230,53 @@ export function ParlourStageSvg() {
               }}
               transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
             >
-              <rect x="-12" y="-11" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#5E5148" strokeWidth="1.2" />
-              <rect x="-10" y="-11" width="20" height="5" rx="1.5" fill="#5FA8B0" opacity="0.45" />
+              <rect x="-13" y="-11" width="26" height="22" rx="4" fill="#F2F9FA" stroke="#6E4B3A" strokeWidth="1.4" />
+              <path d="M -13 -8 Q 0 -15 13 -8" fill="none" stroke="#6E4B3A" strokeWidth="3.2" strokeLinecap="round" />
             </motion.g>
           ))}
 
-          {/* ティーテーブル */}
+          {/* 可動式ティーテーブル（マホガニー＋立ち上がり縁＋茶盆＋銀ケトル＋磁器茶碗） */}
           <motion.g
             initial={false}
-            animate={{ x: isFrontStage ? 300 : 128, y: isFrontStage ? 140 : 212 }}
+            animate={{ x: isFrontStage ? 320 : 148, y: isFrontStage ? 148 : 220 }}
             transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
           >
-            <rect x="-44" y="-26" width="88" height="52" rx="5" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="2.2" />
-            <rect x="-38" y="-20" width="76" height="40" rx="3" fill="#F2F9FA" stroke="#7AC0C6" strokeWidth="1" />
-            <circle cx="-18" cy="-4" r="6" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
-            <circle cx="0" cy="-8" r="6" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
-            <circle cx="18" cy="-3" r="6" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
-            <circle cx="2" cy="8" r="8" fill="#E2F2F4" stroke="#1E6F7A" strokeWidth="1.2" />
-            <text x="0" y="38" textAnchor="middle" fill="#14525B" fontSize="9.5" fontWeight="700">
-              {isFrontStage ? '中央のティーテーブル' : '可動式テーブル'}
+            {/* 立ち上がり縁のあるマホガニー天板 */}
+            <rect x="-48" y="-28" width="96" height="56" rx="5" fill="#9E7359" stroke="#5A3C2B" strokeWidth="2" />
+            <rect x="-43" y="-23" width="86" height="46" rx="3" fill="#B68B6F" stroke="#F5E8D8" strokeWidth="1" />
+            {/* 給仕盆（トレイ） */}
+            <ellipse cx="0" cy="0" rx="34" ry="18" fill="#E6F2F4" stroke="#1E6F7A" strokeWidth="1.2" />
+            {/* 白磁茶碗と受け皿×3 */}
+            <circle cx="-18" cy="-5" r="5.5" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+            <circle cx="-18" cy="-5" r="2.6" fill="#B2D8DC" />
+            <circle cx="-4" cy="-9" r="5.5" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+            <circle cx="-4" cy="-9" r="2.6" fill="#B2D8DC" />
+            <circle cx="-14" cy="9" r="5.5" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+            <circle cx="-14" cy="9" r="2.6" fill="#B2D8DC" />
+            {/* 銀ケトル＋急須 */}
+            <circle cx="14" cy="-4" r="8" fill="#E5EFF1" stroke="#14525B" strokeWidth="1.3" />
+            <circle cx="12" cy="-6" r="2" fill="#FFFFFF" />
+            <circle cx="12" cy="10" r="5.5" fill="#D48464" stroke="#6E4B3A" strokeWidth="1" />
+            <text x="0" y="40" textAnchor="middle" fill="#14525B" fontSize="9.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3">
+              {isFrontStage ? '中央のティーテーブル' : '壁際の可動式テーブル'}
             </text>
           </motion.g>
 
-          {/* 茶箱 */}
+          {/* 鍵穴金具付き茶箱 */}
           <motion.g
             initial={false}
-            animate={{ x: isFrontStage ? 356 : 94, y: isFrontStage ? 182 : 212 }}
+            animate={{ x: isFrontStage ? 386 : 106, y: isFrontStage ? 194 : 222 }}
             transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
           >
-            <rect x="-12" y="-9" width="24" height="18" rx="2" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.2" />
-            <circle cx="0" cy="1" r="2.2" fill="#F5E1B5" />
-            <text x="0" y="19" textAnchor="middle" fill="#6E4B3A" fontSize="8" fontWeight="600">
-              茶箱
+            <rect x="-13" y="-9" width="26" height="18" rx="2" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.3" />
+            <rect x="-3" y="-2" width="6" height="6" rx="1" fill="#E8C988" />
+            <circle cx="0" cy="0.5" r="1.2" fill="#2B211B" />
+            <text x="0" y="20" textAnchor="middle" fill="#6E4B3A" fontSize="8" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="2.5">
+              鍵付茶箱
             </text>
           </motion.g>
 
-          <text x="300" y="274" textAnchor="middle" fill="#5E5148" fontSize="9.5">
+          <text x="320" y="300" textAnchor="middle" fill="#5E5148" fontSize="9.5">
             {isFrontStage
               ? '窓の光と鏡の反射で、テーブル上の白磁と銀器を明るく見せていました'
               : 'ふだんはテーブルを壁際にしまい、暖炉まわりでくつろいでいました'}

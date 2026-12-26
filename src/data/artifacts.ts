@@ -61,6 +61,7 @@ export interface ChippendalePlate {
   accessionOrArchiveId: string;
   imageUrl?: string;
   referenceUrl: string;
+  archiveUrl?: string;
   license: 'CC0' | 'Public Domain';
   aristocraticSpec: string;
   middlingSpec: string;
@@ -80,6 +81,7 @@ export const CHIPPENDALE_PLATES: ChippendalePlate[] = [
     sourceCollection: 'Metropolitan Museum of Art (原画)',
     accessionOrArchiveId: '20.40.2(46)',
     referenceUrl: 'https://www.metmuseum.org/art/collection/search/390617',
+    archiveUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n114/mode/1up',
     license: 'CC0',
     aristocraticSpec: '天板下の棚に精巧な透かし彫り（フレットワーク）と複雑な交差貫・彫刻脚を全面に施した特注仕様。',
     middlingSpec: '折りたたみ天板と膝入れ切り欠きの実用構造を残しつつ、透かし彫りや脚部装飾を簡略化した端正な実用卓。',
@@ -94,6 +96,7 @@ export const CHIPPENDALE_PLATES: ChippendalePlate[] = [
     sourceCollection: 'Metropolitan Museum of Art (原画)',
     accessionOrArchiveId: '20.40.2(92)',
     referenceUrl: 'https://www.metmuseum.org/art/collection/search/390665',
+    archiveUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n116/mode/1up',
     license: 'CC0',
     aristocraticSpec: 'カブリオール脚と曲線貫、繊細な透かし彫りの立ち上がり（ギャラリー）を備えた「極めて端正（extremely neat）」な意匠。',
     middlingSpec: '地方の家具師が図面の半平面図と縮尺目盛をもとに、直線脚と簡素な縁立ち上がりへ翻訳した普及仕様。',
@@ -107,7 +110,7 @@ export const CHIPPENDALE_PLATES: ChippendalePlate[] = [
     year: 1754,
     sourceCollection: 'Smithsonian Libraries / Internet Archive (1754年初版)',
     accessionOrArchiveId: 'Plate CX / n268',
-    referenceUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n268',
+    referenceUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n268/mode/1up',
     license: 'Public Domain',
     aristocraticSpec: 'シノワズリ風の屋根飾りと精緻な格子ガラス扉を備えた大型磁器陳列棚。',
     middlingSpec: '壁面の隅棚（コーナーカップボード）など小規模な収納家具へ応用され、磁器を「実用と装飾の双方」として展示。',
@@ -122,6 +125,7 @@ export const CHIPPENDALE_PLATES: ChippendalePlate[] = [
     sourceCollection: 'Metropolitan Museum of Art (原画)',
     accessionOrArchiveId: '20.40.1(90) / 20.40.1(89)',
     referenceUrl: 'https://www.metmuseum.org/art/collection/search/390567',
+    archiveUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n306/mode/1up',
     license: 'CC0',
     aristocraticSpec: '銀製彫金やアカンサス葉・ロココ調スクロール彫刻で覆われた曲面箱と装飾鍵穴金具。',
     middlingSpec: 'マホガニーやウォルナットの無垢・化粧張りに、堅実な錠前と持ち運び用取っ手を備えた実用茶箱。',
@@ -135,7 +139,7 @@ export const CHIPPENDALE_PLATES: ChippendalePlate[] = [
     year: 1754,
     sourceCollection: 'Smithsonian Libraries / Internet Archive (1754年初版)',
     accessionOrArchiveId: 'Plate CXXX / n308',
-    referenceUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n308',
+    referenceUrl: 'https://archive.org/details/gentlemancabine00Chip/page/n308/mode/1up',
     license: 'Public Domain',
     aristocraticSpec: '波型の輪郭と繊細な透かし彫りの立ち上がり縁を持つ高級給仕盆。',
     middlingSpec: '台所とパーラーを往復する際にも磁器一式を安全に運べる、実用重視の平盆・ハンドボード。',

@@ -40,24 +40,24 @@ const SERIES_CONFIGS: readonly SeriesConfig[] = [
   },
   {
     key: 'mainHotDrinks',
-    label: '主標本：茶器',
+    label: 'イングランド全体：茶器',
     color: '#4A6B46',
   },
   {
     key: 'mainChina',
-    label: '主標本：磁器',
+    label: 'イングランド全体：磁器',
     color: '#8C624C',
     strokeDasharray: '6 4',
   },
   {
     key: 'mainMirror',
-    label: '主標本：鏡',
+    label: 'イングランド全体：鏡',
     color: '#5FA8B0',
     strokeDasharray: '3 3',
   },
   {
     key: 'mainWindowCurtains',
-    label: '主標本：窓カーテン',
+    label: 'イングランド全体：窓カーテン',
     color: '#7E9E77',
     strokeDasharray: '8 3 2 3',
   },
@@ -84,13 +84,13 @@ const PRESETS: readonly {
   {
     id: 'hot-drinks',
     label: '茶器3つの比較',
-    description: '全体・ロンドン地域・富裕商人で、茶器の普及スピードを比べます。',
+    description: 'イングランド全体・ロンドン地域・富裕商人で、茶器の普及スピードを比べます。',
     keys: ['wealthyMerchantHotDrinks', 'londonHotDrinks', 'mainHotDrinks'],
   },
   {
     id: 'main-items',
-    label: '主標本・4品目',
-    description: '全体データ（2,902件）で、鏡やカーテンなど他の品目と比べます。',
+    label: 'イングランド全体・4品目',
+    description: 'イングランド8地域の全体データ（2,902件）で、鏡やカーテンなど他の品目と比べます。',
     keys: ['mainHotDrinks', 'mainChina', 'mainMirror', 'mainWindowCurtains'],
   },
   {

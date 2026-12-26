@@ -90,64 +90,105 @@ export function LightingComparison() {
           <div className="w-full max-w-[540px] mx-auto space-y-2.5">
             <div className="rounded-xl overflow-hidden border-2 border-[#C2D6BC] bg-white shadow-xs">
               <svg
-                viewBox="0 0 480 250"
+                viewBox="0 0 480 260"
                 className="w-full h-auto block"
                 role="img"
-                aria-label="日本の茶室ライティング。障子や土壁が光を柔らかく抑え、夜は石灯籠や手燭の明かりに変わる。"
+                aria-label="日本の茶室立面図。木軸フレーム、下地窓と障子、土壁、床の間の掛軸と花入、風炉釜、畳、夜咄の手燭と石灯籠。"
               >
                 <defs>
-                  <radialGradient id="jp-teshoku-glow-2" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stopColor="#FFD28A" stopOpacity={0.85 * jpCandleIntensity} />
+                  <radialGradient id="jp-teshoku-glow-3" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stopColor="#FFD28A" stopOpacity={0.9 * jpCandleIntensity} />
                     <stop offset="35%" stopColor="#E68B3C" stopOpacity={0.45 * jpCandleIntensity} />
                     <stop offset="100%" stopColor="#1E1C1A" stopOpacity="0" />
                   </radialGradient>
-                  <radialGradient id="jp-lantern-glow-2" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stopColor="#FFCA75" stopOpacity={0.75 * jpCandleIntensity} />
+                  <radialGradient id="jp-lantern-glow-3" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stopColor="#FFCA75" stopOpacity={0.78 * jpCandleIntensity} />
                     <stop offset="100%" stopColor="#161820" stopOpacity="0" />
                   </radialGradient>
-                  <linearGradient id="jp-shoji-grad-2" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#EFECE2" stopOpacity={0.95 * jpWindowOpacity} />
-                    <stop offset="100%" stopColor="#C8C1B0" stopOpacity={0.7 * jpWindowOpacity} />
+                  <linearGradient id="jp-shoji-grad-3" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#F5F0E2" stopOpacity={0.96 * jpWindowOpacity} />
+                    <stop offset="100%" stopColor="#D1C7B3" stopOpacity={0.72 * jpWindowOpacity} />
                   </linearGradient>
                 </defs>
 
-                <rect width="480" height="250" fill="#6F6557" />
-                <rect width="480" height="250" fill="#181614" opacity={jpWallDarkness} />
+                {/* 土壁ベース */}
+                <rect width="480" height="260" fill="#7D705F" />
+                <rect width="480" height="260" fill="#181614" opacity={jpWallDarkness} />
 
-                <polygon points="0,185 480,185 480,250 0,250" fill="#5D6B51" />
-                <polygon points="0,185 480,185 480,250 0,250" fill="#141812" opacity={jpWallDarkness * 0.85} />
-                <line x1="160" y1="185" x2="110" y2="250" stroke="#2D3326" strokeWidth="2" />
-                <line x1="320" y1="185" x2="370" y2="250" stroke="#2D3326" strokeWidth="2" />
+                {/* 柱・長押・天井の木軸フレーム */}
+                <rect x="0" y="0" width="480" height="18" fill="#4E3F31" />
+                <rect x="24" y="18" width="12" height="174" fill="#4E3F31" />
+                <rect x="172" y="18" width="12" height="174" fill="#4E3F31" />
+                <rect x="272" y="18" width="12" height="174" fill="#4E3F31" />
+                <rect x="444" y="18" width="12" height="174" fill="#4E3F31" />
+                <rect x="0" y="32" width="480" height="7" fill="#5A4939" />
 
-                <rect x="34" y="40" width="110" height="106" fill="#202836" stroke="#3B322A" strokeWidth="5" />
-                <rect x="34" y="40" width="110" height="106" fill="url(#jp-shoji-grad-2)" />
-                <circle cx="89" cy="108" r="34" fill="url(#jp-lantern-glow-2)" />
-                <rect x="82" y="106" width="14" height="10" fill="#FFCA75" opacity={jpCandleIntensity * 0.9} />
-                <line x1="62" y1="40" x2="62" y2="146" stroke="#4D4237" strokeWidth="1.5" />
-                <line x1="89" y1="40" x2="89" y2="146" stroke="#4D4237" strokeWidth="1.5" />
-                <line x1="116" y1="40" x2="116" y2="146" stroke="#4D4237" strokeWidth="1.5" />
-                <line x1="34" y1="75" x2="144" y2="75" stroke="#4D4237" strokeWidth="1.5" />
-                <line x1="34" y1="110" x2="144" y2="110" stroke="#4D4237" strokeWidth="1.5" />
-                <text x="89" y="29" textAnchor="middle" fill="#F5F0E8" fontSize="10" fontWeight="600">
+                {/* 畳と畳縁 */}
+                <polygon points="0,192 480,192 480,260 0,260" fill="#6F7D5E" />
+                <polygon points="0,192 480,192 480,260 0,260" fill="#141812" opacity={jpWallDarkness * 0.85} />
+                <line x1="158" y1="192" x2="100" y2="260" stroke="#2D3326" strokeWidth="4" />
+                <line x1="316" y1="192" x2="374" y2="260" stroke="#2D3326" strokeWidth="4" />
+
+                {/* 下地窓・障子（奥に庭の松と石灯籠） */}
+                <rect x="48" y="54" width="110" height="98" fill="#202836" stroke="#3B322A" strokeWidth="4" />
+                {/* 庭の石灯籠 */}
+                <g transform="translate(88,128)">
+                  <circle cx="0" cy="0" r="32" fill="url(#jp-lantern-glow-3)" />
+                  <polygon points="-10,-12 10,-12 0,-20" fill="#5C5852" opacity="0.8" />
+                  <rect x="-6" y="-12" width="12" height="10" fill="#FFCA75" opacity={jpCandleIntensity * 0.9} />
+                  <rect x="-4" y="-2" width="8" height="22" fill="#4C4842" opacity="0.8" />
+                </g>
+                {/* 和紙障子 */}
+                <rect x="48" y="54" width="110" height="98" fill="url(#jp-shoji-grad-3)" />
+                {/* 竹小舞の桟 */}
+                {[74, 102, 130].map((x) => (
+                  <line key={x} x1={x} y1="54" x2={x} y2="152" stroke="#4D4237" strokeWidth="1.8" />
+                ))}
+                {[84, 116].map((y) => (
+                  <line key={y} x1="48" y1={y} x2="158" y2={y} stroke="#4D4237" strokeWidth="1.6" />
+                ))}
+                <text x="103" y="47" textAnchor="middle" fill="#F5F0E8" fontSize="9.5" fontWeight="600">
                   北向きの下地窓・障子
                 </text>
 
-                <rect x="266" y="34" width="174" height="151" fill="#463E34" stroke="#2D2720" strokeWidth="4" />
-                <rect x="326" y="52" width="54" height="102" fill="#EAE3D2" opacity={0.8 - t * 0.45} />
-                <line x1="353" y1="68" x2="353" y2="132" stroke="#2B211B" strokeWidth="2.5" opacity="0.6" />
-                <text x="353" y="26" textAnchor="middle" fill="#F5F0E8" fontSize="9.5">
-                  土壁（光を吸い込む）
+                {/* 差し込むやわらかな拡散光 */}
+                <polygon points="48,152 158,152 240,258 20,258" fill="#F5F0E8" opacity={0.18 * jpWindowOpacity} />
+
+                {/* 床の間（掛軸＋一輪挿し） */}
+                <rect x="284" y="39" width="160" height="153" fill="#4B4237" stroke="#2D2720" strokeWidth="3" />
+                <rect x="284" y="184" width="160" height="8" fill="#3B3128" />
+                {/* 掛軸 */}
+                <rect x="336" y="54" width="56" height="98" fill="#DED3C1" stroke="#6E4B3A" strokeWidth="1.4" />
+                <rect x="344" y="64" width="40" height="74" fill="#F5F0E4" opacity={0.85 - t * 0.42} />
+                <path d="M 364 74 Q 361 92 367 110 Q 364 122 362 128" fill="none" stroke="#2B211B" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+                {/* 花入と一輪の花 */}
+                <rect x="406" y="160" width="12" height="24" rx="2" fill="#8C624C" stroke="#2B211B" strokeWidth="1" />
+                <path d="M 412 160 Q 406 146 410 138" fill="none" stroke="#4A6B46" strokeWidth="1.6" />
+                <circle cx="410" cy="136" r="4" fill="#F5E6DC" />
+                <text x="364" y="49" textAnchor="middle" fill="#F5F0E8" fontSize="9">
+                  床の間（掛軸・花）
                 </text>
 
-                <polygon points="34,146 144,146 218,248 22,248" fill="#F5F0E8" opacity={0.18 * jpWindowOpacity} />
+                {/* 風炉と鉄釜（わずかな湯気） */}
+                <g transform="translate(178,198)">
+                  <rect x="-24" y="10" width="48" height="6" fill="#231D18" />
+                  <ellipse cx="0" cy="-2" rx="22" ry="15" fill="#2B241E" stroke="#7A7063" strokeWidth="1.2" />
+                  <ellipse cx="0" cy="-16" rx="16" ry="10" fill="#1E1A16" stroke="#8C8375" strokeWidth="1" />
+                  <path d="M -4 -26 L 4 -26" stroke="#A89F92" strokeWidth="2" />
+                  <path d="M -3 -30 Q -7 -40 -2 -50 M 3 -30 Q 8 -42 3 -52" fill="none" stroke="#F5F0E8" strokeWidth="1" opacity="0.32" />
+                </g>
 
-                <circle cx="222" cy="176" r="112" fill="url(#jp-teshoku-glow-2)" />
-                <rect x="219" y="180" width="6" height="32" fill="#3A3129" stroke="#C2D6BC" strokeWidth="0.8" />
-                <ellipse cx="222" cy="212" rx="14" ry="5" fill="#2A231E" stroke="#C2D6BC" strokeWidth="0.8" />
-                <ellipse cx="222" cy="172" rx="4.5" ry="9" fill="#FFE3A3" opacity={0.2 + jpCandleIntensity * 0.8} />
-                <ellipse cx="182" cy="208" rx="18" ry="12" fill="#2B241E" stroke="#8C8375" strokeWidth="1" />
-                <text x="222" y="238" textAnchor="middle" fill="#F5F0E8" fontSize="10" fontWeight="600">
-                  {nightPct >= 50 ? '夜咄の手燭・石灯籠' : 'やわらかく光を絞った陰影'}
+                {/* 手燭（曲線把手＋受け皿＋和蝋燭） */}
+                <circle cx="234" cy="182" r="115" fill="url(#jp-teshoku-glow-3)" />
+                <g transform="translate(234,186)">
+                  <path d="M 0 28 L 28 24 L 36 8" fill="none" stroke="#3B312A" strokeWidth="3.5" strokeLinecap="round" />
+                  <ellipse cx="0" cy="28" rx="16" ry="5" fill="#2A231E" stroke="#C2D6BC" strokeWidth="0.9" />
+                  <rect x="-3.5" y="0" width="7" height="28" rx="1" fill="#F2EBD9" />
+                  <ellipse cx="0" cy="-7" rx="4.8" ry="10" fill="#FFE3A3" opacity={0.2 + jpCandleIntensity * 0.8} />
+                </g>
+
+                <text x="240" y="246" textAnchor="middle" fill="#F5F0E8" fontSize="10" fontWeight="600">
+                  {nightPct >= 50 ? '夜咄の手燭・石灯籠が照らす範囲' : '北窓・障子・土壁でやわらかく光を絞る'}
                 </text>
               </svg>
             </div>
@@ -164,71 +205,103 @@ export function LightingComparison() {
           <div className="w-full max-w-[540px] mx-auto space-y-2.5">
             <div className="rounded-xl overflow-hidden border-2 border-[#B2D8DC] bg-white shadow-xs">
               <svg
-                viewBox="0 0 480 250"
+                viewBox="0 0 480 260"
                 className="w-full h-auto block"
                 role="img"
-                aria-label="イギリスのパーラーライティング。大きな窓・鏡・白磁・銀器が光を反射し、夜は燭台付き鏡と保温ランプが灯る。"
+                aria-label="イギリスのパーラー立面図。腰板パネル、大型上げ下げ窓、額縁付き壁面鏡と左右の真鍮燭台、中国磁器茶碗と保温ランプ付き銀ケトル。"
               >
                 <defs>
-                  <linearGradient id="uk-window-sky-2" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <linearGradient id="uk-window-sky-3" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor={nightPct < 55 ? '#CBE8EC' : '#163038'} />
                     <stop offset="100%" stopColor={nightPct < 55 ? '#F2F9FA' : '#244A54'} />
                   </linearGradient>
-                  <radialGradient id="uk-sconce-glow-2" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stopColor="#FFF2CE" stopOpacity={0.9 * ukSconceIntensity} />
+                  <radialGradient id="uk-sconce-glow-3" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stopColor="#FFF2CE" stopOpacity={0.92 * ukSconceIntensity} />
                     <stop offset="45%" stopColor="#E6C275" stopOpacity={0.42 * ukSconceIntensity} />
                     <stop offset="100%" stopColor="#1E6F7A" stopOpacity="0" />
                   </radialGradient>
-                  <radialGradient id="uk-lamp-glow-2" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stopColor="#FFE9B5" stopOpacity={0.8 * ukSconceIntensity} />
+                  <radialGradient id="uk-lamp-glow-3" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stopColor="#FFE9B5" stopOpacity={0.82 * ukSconceIntensity} />
                     <stop offset="100%" stopColor="#1E6F7A" stopOpacity="0" />
                   </radialGradient>
                 </defs>
 
-                <rect width="480" height="250" fill="#F2F9FA" />
-                <rect width="480" height="250" fill="#183238" opacity={ukNightShade} />
+                {/* 明るい塗装壁 */}
+                <rect width="480" height="260" fill="#F2F9FA" />
+                <rect width="480" height="260" fill="#183238" opacity={ukNightShade} />
 
-                <polygon points="0,185 480,185 480,250 0,250" fill="#E6DDD0" />
-                <polygon points="0,185 480,185 480,250 0,250" fill="#181512" opacity={ukNightShade * 0.85} />
+                {/* 腰板パネル（ウェインスコッティング） */}
+                <rect x="0" y="156" width="480" height="36" fill="#E3ECEE" stroke="#B2D8DC" strokeWidth="1" opacity={1 - ukNightShade * 0.7} />
+                {[24, 96, 168, 240, 312, 384].map((x) => (
+                  <rect key={x} x={x} y="162" width="58" height="24" fill="none" stroke="#B2D8DC" strokeWidth="1" opacity={1 - ukNightShade * 0.7} />
+                ))}
 
-                <rect x="34" y="28" width="128" height="142" fill="url(#uk-window-sky-2)" stroke="#FFFFFF" strokeWidth="5" />
-                <line x1="98" y1="28" x2="98" y2="170" stroke="#FFFFFF" strokeWidth="2.5" />
-                <line x1="34" y1="75" x2="162" y2="75" stroke="#FFFFFF" strokeWidth="2.5" />
-                <line x1="34" y1="122" x2="162" y2="122" stroke="#FFFFFF" strokeWidth="2.5" />
-                <rect x="34" y="28" width={14 + t * 28} height="142" fill="#1E6F7A" opacity="0.82" />
-                <rect x={162 - (14 + t * 28)} y="28" width={14 + t * 28} height="142" fill="#1E6F7A" opacity="0.82" />
+                {/* 床 */}
+                <polygon points="0,192 480,192 480,260 0,260" fill="#E4D9CB" />
+                <polygon points="0,192 480,192 480,260 0,260" fill="#181512" opacity={ukNightShade * 0.85} />
+
+                {/* 大型上げ下げ窓（6×2格子）＋厚手カーテン */}
+                <rect x="34" y="28" width="128" height="148" fill="url(#uk-window-sky-3)" stroke="#FFFFFF" strokeWidth="5" />
+                <line x1="98" y1="28" x2="98" y2="176" stroke="#FFFFFF" strokeWidth="2.5" />
+                {[65, 102, 139].map((y) => (
+                  <line key={y} x1="34" y1={y} x2="162" y2={y} stroke="#FFFFFF" strokeWidth="2.2" />
+                ))}
+                {/* カーテン（夜に近づくと閉じる） */}
+                <path d={`M 34 28 L ${48 + t * 28} 28 L ${42 + t * 28} 176 L 34 176 Z`} fill="#1E6F7A" opacity="0.86" />
+                <path d={`M 162 28 L ${148 - t * 28} 28 L ${154 - t * 28} 176 L 162 176 Z`} fill="#1E6F7A" opacity="0.86" />
                 <text x="98" y="19" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="10" fontWeight="600">
-                  大きな窓・カーテン
+                  大型上げ下げ窓・カーテン
                 </text>
 
-                <polygon points="162,40 162,170 430,248 162,248" fill="#FFFFFF" opacity={0.36 * ukDaylightOpacity} />
+                <polygon points="162,40 162,176 436,258 162,258" fill="#FFFFFF" opacity={0.34 * ukDaylightOpacity} />
 
-                <circle cx="352" cy="96" r="108" fill="url(#uk-sconce-glow-2)" />
-                <rect x="306" y="42" width="92" height="106" rx="4" fill="#DDF0F2" stroke="#5FA8B0" strokeWidth="4" />
-                <polygon points="318,46 346,46 318,144 308,144" fill="#FFFFFF" opacity={0.45 + ukSconceIntensity * 0.25} />
-                <ellipse cx="294" cy="98" rx="4" ry="8" fill="#FFE6A8" opacity={0.2 + ukSconceIntensity * 0.8} />
-                <rect x="292" y="106" width="4" height="14" fill="#8C624C" />
-                <ellipse cx="410" cy="98" rx="4" ry="8" fill="#FFE6A8" opacity={0.2 + ukSconceIntensity * 0.8} />
-                <rect x="408" y="106" width="4" height="14" fill="#8C624C" />
-                <text x="352" y="29" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="9.5" fontWeight="600">
+                {/* 額縁装飾付き壁面鏡（ピアグラス）＋左右真鍮燭台 */}
+                <circle cx="352" cy="98" r="112" fill="url(#uk-sconce-glow-3)" />
+                <rect x="302" y="42" width="100" height="106" rx="4" fill="#DDF0F2" stroke="#8C624C" strokeWidth="4.2" />
+                <rect x="308" y="48" width="88" height="94" fill="none" stroke="#5FA8B0" strokeWidth="1.2" />
+                <path d="M 326 42 Q 352 28 378 42" fill="#E8C988" stroke="#8C624C" strokeWidth="1.4" />
+                <polygon points="318,48 346,48 318,140 309,140" fill="#FFFFFF" opacity={0.45 + ukSconceIntensity * 0.25} />
+                {/* 左真鍮燭台 */}
+                <path d="M 302 114 Q 288 114 288 106" fill="none" stroke="#C99E57" strokeWidth="2.5" />
+                <rect x="285" y="96" width="6" height="12" fill="#FFFDF5" />
+                <ellipse cx="288" cy="89" rx="4.2" ry="8.5" fill="#FFE6A8" opacity={0.2 + ukSconceIntensity * 0.8} />
+                {/* 右真鍮燭台 */}
+                <path d="M 402 114 Q 416 114 416 106" fill="none" stroke="#C99E57" strokeWidth="2.5" />
+                <rect x="413" y="96" width="6" height="12" fill="#FFFDF5" />
+                <ellipse cx="416" cy="89" rx="4.2" ry="8.5" fill="#FFE6A8" opacity={0.2 + ukSconceIntensity * 0.8} />
+                <text x="352" y="25" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="9.5" fontWeight="600">
                   燭台付きの壁面鏡
                 </text>
 
-                <circle cx="288" cy="186" r="78" fill="url(#uk-lamp-glow-2)" />
-                <rect x="198" y="190" width="176" height="10" rx="2" fill="#6E4B3A" />
-                <line x1="226" y1="200" x2="220" y2="232" stroke="#6E4B3A" strokeWidth="5" />
-                <line x1="346" y1="200" x2="352" y2="232" stroke="#6E4B3A" strokeWidth="5" />
-                <ellipse cx="238" cy="186" rx="14" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
-                <rect x="230" y="175" width="16" height="11" rx="3" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
-                <ellipse cx="272" cy="186" rx="14" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
-                <rect x="264" y="175" width="16" height="11" rx="3" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
-                <ellipse cx="322" cy="172" rx="16" ry="13" fill="#E3EDF0" stroke="#14525B" strokeWidth="1.2" />
-                <rect x="317" y="185" width="10" height="5" fill="#8C624C" />
-                <circle cx="322" cy="186" r="3" fill="#FFE6A8" opacity={0.3 + ukSconceIntensity * 0.7} />
-                <circle cx="314" cy="166" r={2.5 + (ukDaylightOpacity + ukSconceIntensity) * 1.4} fill="#FFFFFF" />
+                {/* チッペンデール風茶卓＋青絵中国磁器＋三脚アルコールランプ銀ケトル */}
+                <circle cx="292" cy="186" r="82" fill="url(#uk-lamp-glow-3)" />
+                <rect x="196" y="192" width="184" height="9" rx="2" fill="#6E4B3A" />
+                {/* 立ち上がり縁 */}
+                <rect x="196" y="185" width="184" height="7" fill="none" stroke="#8C624C" strokeWidth="1.2" />
+                <path d="M 218 201 C 210 218 222 232 214 240" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
+                <path d="M 358 201 C 366 218 354 232 362 240" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
 
-                <text x="286" y="239" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="10" fontWeight="600">
-                  {nightPct >= 50 ? '燭台の反射と保温ランプ' : '窓・鏡・白磁・銀器で明るく演出'}
+                {/* 無取っ手中国磁器（青絵付）×2 */}
+                {[234, 272].map((cx) => (
+                  <g key={cx}>
+                    <ellipse cx={cx} cy="190" rx="15" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+                    <path d={`M ${cx - 9} 175 C ${cx - 9} 187 ${cx - 4} 190 ${cx} 190 C ${cx + 4} 190 ${cx + 9} 187 ${cx + 9} 175 Z`} fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
+                    <line x1={cx - 8} y1="181" x2={cx + 8} y2="181" stroke="#5FA8B0" strokeWidth="1.1" strokeDasharray="2 2" />
+                  </g>
+                ))}
+
+                {/* 三脚アルコールランプ台上の銀ケトル */}
+                <g transform="translate(330,174)">
+                  <rect x="-12" y="11" width="24" height="5" rx="1" fill="#C9C5BD" stroke="#14525B" strokeWidth="0.9" />
+                  <circle cx="0" cy="11" r="3" fill="#FFE6A8" opacity={0.3 + ukSconceIntensity * 0.7} />
+                  <ellipse cx="0" cy="-2" rx="17" ry="13" fill="#E3EDF0" stroke="#14525B" strokeWidth="1.4" />
+                  <path d="M -14 -9 Q 0 -28 14 -9" fill="none" stroke="#14525B" strokeWidth="2.2" />
+                  <path d="M 16 -2 Q 24 -6 26 -13" fill="none" stroke="#14525B" strokeWidth="2" strokeLinecap="round" />
+                  <ellipse cx="-6" cy="-5" rx="4" ry="7" fill="#FFFFFF" opacity={0.55 + (ukDaylightOpacity + ukSconceIntensity) * 0.25} />
+                </g>
+
+                <text x="286" y="248" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="10" fontWeight="600">
+                  {nightPct >= 50 ? '燭台の反射と保温ランプの輝き' : '窓・鏡・白磁・銀器で明るく演出'}
                 </text>
               </svg>
             </div>
