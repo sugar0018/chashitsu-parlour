@@ -27,7 +27,7 @@ export function OrisueExperience() {
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
           <span>ミニ体験｜七事式「花月」</span>
         </p>
-        <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+        <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
           折据（おりすえ）で札を引いてみよう
         </h3>
         <p className="text-xs leading-relaxed text-[#5E5148]">

@@ -18,8 +18,13 @@ export function Act1SpaceSection() {
         headingId="act1-heading"
         chapterCode="ACT 01"
         badge="Act 1｜空間"
-        title="光を絞る茶室と、光を取り込むパーラー"
-        lead="狭い街中の家で、どうやって「お客さまを迎える場所」を作ったのでしょうか。入口の工夫と光の使い方を左右で比べてみましょう。"
+        title={
+          <>
+            <span className="inline-block">光を絞る茶室と、</span>
+            <span className="inline-block">光を取り込むパーラー</span>
+          </>
+        }
+        lead="狭い街中の家で、どうやって「お客さまを迎える場所」を作ったのでしょうか。入口の工夫と光の使い方を日本とイギリスで比べてみましょう。"
         scopeNote={
           <ScopeNote
             jpScope="天明大火前の不審菴・町屋敷図・『山上宗二記』・『不白筆記』。"
@@ -50,7 +55,13 @@ export function Act1SpaceSection() {
 
       <ComparisonSummaryBox
         badge="Act 1 比較まとめ"
-        headline="同じ「狭い都市の家」で、切り替える方法と光の向きが分かれます"
+        headline={
+          <>
+            <span className="inline-block">同じ「狭い都市の家」で、</span>
+            <span className="inline-block">切り替える方法と光の向きが</span>
+            <span className="inline-block">分かれます</span>
+          </>
+        }
         commonBody="18世紀の三都の町屋敷も、ロンドンや地方都市の3〜6部屋の住宅も、専用の広い迎賓室を持てない点は共通していました。どちらも限られた住まいの中で、日常の暮らしや商売からいったん離れ、お客さまを気持ちよく迎える「特別な場」を工夫して切り出していました。"
         jpTitle="日本｜音と光を絞って切り替える「複合空間」"
         jpBody="表通りから露地・中潜り・にじり口へと少しずつ通り抜けることで、外の喧騒や視線を段階的に遮りました。しかも小間の奥には書院や広間（七事式用）がつながっており、隠遁ではなく大人の社交を受け止める場でした。昼は北向きの下地窓と障子で光を柔らかくし、夜咄では手燭の置き場まで決めて陰影を整えていました。"

@@ -97,7 +97,7 @@ export function SourceArchive() {
       <div className="max-w-[1320px] mx-auto space-y-5">
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <h3 className="font-heading-jp text-2xl sm:text-3xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-2xl sm:text-3xl font-semibold text-[#2B211B]">
               史料・参考文献リスト
             </h3>
             <p className="text-xs sm:text-sm text-[#5E5148]">

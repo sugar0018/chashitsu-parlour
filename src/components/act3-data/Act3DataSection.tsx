@@ -56,7 +56,12 @@ export function Act3DataSection() {
         headingId="act3-heading"
         chapterCode="ACT 03"
         badge="Act 3｜データ"
-        title="実は、お金持ちの真似だけではなかった"
+        title={
+          <>
+            <span className="inline-block">実は、お金持ちの真似だけでは</span>
+            <span className="inline-block">なかった</span>
+          </>
+        }
         lead="イギリスの遺産目録（亡くなった時の持ち物リスト）を見ると、茶器を持っていたのは大資産家だけではありませんでした。仕事でお客さんを迎える街の人たちが、自分の必要に合わせて取り入れていた様子をデータで確認できます。"
         scopeNote={
           <ScopeNote
@@ -90,7 +95,12 @@ export function Act3DataSection() {
 
       <ComparisonSummaryBox
         badge="Act 3 比較まとめ"
-        headline="お茶を広めたのは上流階級の模倣ではなく、街で働く人たちの実践でした"
+        headline={
+          <>
+            <span className="inline-block">お茶を広めたのは上流階級の模倣ではなく、</span>
+            <span className="inline-block">街で働く人たちの実践でした</span>
+          </>
+        }
         commonBody="「上流階級が流行らせたものを、庶民がただ真似して広がった」という説明だけでは、18世紀の普及はうまく説明できません。日英とも、商売や人づきあいで信用が求められる都市の暮らしの中で、自分たちに必要な道具や作法を選び取って広めたことが見えてきます。"
         jpTitle="日本｜出版と道具帳で主体的に組み替えた町人たち"
         jpBody="日本にはイギリスと同じ形の全国統計はありませんが、三都の町人が武家の作法をそのままコピーしていたわけではありません。名物記や価格表の本が市販され、豪商は道具帳をつけて資産と格式を管理し、さらに家元や七事式を通じて、町人どうしの交流に合う形へ主体的に作り変えていきました。"

@@ -30,7 +30,7 @@ export function TeshokuQuiz() {
               <Flame className="w-3.5 h-3.5 text-[#4A6B46]" aria-hidden="true" />
               <span>ミニクイズ｜日本の夜咄（よばなし）</span>
             </p>
-            <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
               手燭（ろうそく立て）はどこに置く？
             </h3>
             <p className="text-xs sm:text-sm text-[#4A3E36] max-w-2xl leading-relaxed">

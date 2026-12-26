@@ -10,7 +10,7 @@ export function RegionalComparisonPanel() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       <div className="lg:col-span-7 flex flex-col gap-3.5">
         <div>
-          <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+          <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
             地方の街で見つかった4つの実例（1724–1754年）
           </h3>
           <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">
@@ -75,7 +75,7 @@ export function RegionalComparisonPanel() {
             <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
             <span>日本側と並べてみると</span>
           </p>
-          <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B] leading-snug">
+          <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] leading-snug">
             町人たちも自分たちに合わせて茶の湯を作り変えました
           </h3>
           <ul className="space-y-2 text-xs leading-relaxed text-[#2B211B]">

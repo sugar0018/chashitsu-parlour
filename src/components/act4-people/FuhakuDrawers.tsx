@@ -17,7 +17,7 @@ export function FuhakuDrawers() {
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
           <span>日本｜公開と秘伝</span>
         </p>
-        <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
+        <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
           『不白筆記』の「見せるもの」と「隠すもの」
         </h3>
         <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">

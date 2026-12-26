@@ -75,13 +75,14 @@ export function PrologueSection() {
           <p className="text-xs font-semibold tracking-[0.18em] text-[#8C624C]">
             この展示で考える問い
           </p>
-          <blockquote className="font-heading-jp text-lg sm:text-2xl leading-[1.7] text-[#2B211B] font-medium">
-            同じようにマナーや信頼を支えていたのに、
-            なぜ日本は
-            <span className="text-[#334E30] font-semibold">陰影の茶室と家元</span>
-            へ、イギリスは
-            <span className="text-[#14525B] font-semibold">明るいパーラーと家庭の協力</span>
-            へと分かれたのでしょう？
+          <blockquote className="font-heading-jp jp-heading-wrap text-lg sm:text-2xl leading-[1.7] text-[#2B211B] font-medium">
+            <span className="inline-block">同じようにマナーや信頼を</span>
+            <span className="inline-block">支えていたのに、</span>
+            <span className="inline-block">なぜ日本は</span>
+            <span className="text-[#334E30] font-semibold inline-block">陰影の茶室と家元</span>
+            <span className="inline-block">へ、イギリスは</span>
+            <span className="text-[#14525B] font-semibold inline-block">明るいパーラーと家庭の協力</span>
+            <span className="inline-block">へと分かれたのでしょう？</span>
           </blockquote>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

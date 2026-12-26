@@ -185,7 +185,7 @@ export function OwnershipTrendChart() {
       <div className="px-5 sm:px-7 pt-5 pb-4 border-b border-[#EFE8DF]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
           <div>
-            <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
               1. 茶器と暮らしの道具の広まり（1675–1725年）
             </h3>
             <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">{presetMeta.description}</p>

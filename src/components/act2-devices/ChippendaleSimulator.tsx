@@ -696,7 +696,7 @@ export function ChippendaleSimulator() {
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
           <span>イギリス｜家具カタログの工夫</span>
         </p>
-        <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
+        <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
           チッペンデール予算シミュレーター
         </h3>
         <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">

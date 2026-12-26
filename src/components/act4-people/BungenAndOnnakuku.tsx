@@ -14,7 +14,7 @@ export function BungenAndOnnakuku() {
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
           <span>日本｜商家と女性</span>
         </p>
-        <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+        <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
           豪商の「分限」と市販の作法書
         </h3>
       </div>

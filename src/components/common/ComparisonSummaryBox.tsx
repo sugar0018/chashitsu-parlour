@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { ArrowDown, Scale } from 'lucide-react';
 
 interface ComparisonSummaryBoxProps {
   badge: string;
-  headline: string;
+  headline: ReactNode;
   commonTitle?: string;
   commonBody: string;
   jpTitle: string;
@@ -46,7 +47,7 @@ export function ComparisonSummaryBox({
               <Scale className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{badge}</span>
             </span>
-            <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B] leading-snug">
+            <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] leading-snug">
               {headline}
             </h3>
           </div>

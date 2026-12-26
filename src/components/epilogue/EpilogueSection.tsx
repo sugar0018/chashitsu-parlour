@@ -16,7 +16,13 @@ export function EpilogueSection() {
         headingId="epilogue-heading"
         chapterCode="EPILOGUE"
         badge="Epilogue｜まとめと史料"
-        title="2つの広がり方・19世紀の変化・史料リスト"
+        title={
+          <>
+            <span className="inline-block">2つの広がり方・</span>
+            <span className="inline-block">19世紀の変化・</span>
+            <span className="inline-block">史料リスト</span>
+          </>
+        }
         lead="最後に、日本とイギリスで文化の広がり方が違った理由を整理し、冒頭のイメージが19世紀にどう作られたかを見ていきます。"
         scopeNote={
           <ScopeNote

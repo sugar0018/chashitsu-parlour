@@ -44,6 +44,12 @@
   display: none;
 }
 
+/* 日本語見出し・ボタンで孤立文字や単語分断を抑える自然な折り返し */
+.jp-heading-wrap {
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
 /* Recharts の基準線・背景ハイライト領域が散布図バブルのホバーを遮らないようにする */
 .recharts-reference-area,
 .recharts-reference-line {

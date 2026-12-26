@@ -19,7 +19,12 @@ export function Act4PeopleSection() {
         headingId="act4-heading"
         chapterCode="ACT 04"
         badge="Act 4｜人間"
-        title="家元と町人の交際 vs 夫婦と使用人の協力"
+        title={
+          <>
+            <span className="inline-block">家元と町人の交際 vs </span>
+            <span className="inline-block">夫婦と使用人の協力</span>
+          </>
+        }
         lead="どちらも「家の信用」や家族の役割がお茶の場を支えていました。ただ、日本では家元という外部のつながりを、イギリスでは家庭内の分業を軸にしていた点が違います。"
         scopeNote={
           <ScopeNote
@@ -50,7 +55,12 @@ export function Act4PeopleSection() {
         summaryContent={
           <ComparisonSummaryBox
             badge="Act 4 比較まとめ"
-            headline="「家の信用」を守る気持ちは同じでも、役割の分け方が大きく異なります"
+            headline={
+              <>
+                <span className="inline-block">「家の信用」を守る気持ちは同じでも、</span>
+                <span className="inline-block">役割の分け方が大きく異なります</span>
+              </>
+            }
             commonBody="18世紀の日本の商家でも、イギリスの中流家庭でも、お茶の席での評判は家族や商売の信用（暖簾やクレジット）に直結していました。そしてどちらの社会でも、女性が基礎的なマナーを身につけ、家の中で礼節や道具の管理を担うことが大切にされていました。"
             jpTitle="日本｜外部の「家元」と町人どうしの水平なつながり"
             jpBody="『不白筆記』に見られるように、家元は寸法や七事式を広く公開する一方で奥義は封印・焼却して権威を守りました。また七事式「花月」では折据のくじ引きで役割を入れ替え、身分を離れた同輩交際を楽しみました。商家の主人は現役中は分限を守って隠居後に茶を深め、一般の女性は流派に入らなくても『女九九乃声』のような市販の本で作法を学びました。"

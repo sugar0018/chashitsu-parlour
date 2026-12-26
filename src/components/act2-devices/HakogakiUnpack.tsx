@@ -24,7 +24,7 @@ export function HakogakiUnpack() {
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
           <span>日本｜箱書の重なり</span>
         </p>
-        <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
+        <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
           <Box className="w-4 h-4 text-[#4A6B46]" aria-hidden="true" />
           <span>箱書アンパック：黒茶碗「烏帽子」</span>
         </h3>

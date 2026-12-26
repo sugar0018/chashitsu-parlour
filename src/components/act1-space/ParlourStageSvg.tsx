@@ -26,8 +26,9 @@ export function ParlourStageSvg() {
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
           <span>イギリス｜都市のパーラー</span>
         </p>
-        <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          テーブルひとつで、居間がおもてなしの舞台に
+        <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
+          <span className="inline-block">テーブルひとつで、</span>
+          <span className="inline-block">居間がおもてなしの舞台に</span>
         </h3>
         <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
           3〜6部屋のふつうの家では専用の茶室を作らず、来客時だけテーブルを中央へ出して使いました。
@@ -310,7 +311,7 @@ export function ParlourStageSvg() {
               <span className="font-bold text-[#14525B] tabular-nums">{londonMirrorOverall}%</span>
             </div>
             <div className="rounded bg-[#F2F9FA] px-2.5 py-1.5">
-              <span className="block text-[#5E5148]">富裕商人（1725年）</span>
+              <span className="block text-[#5E5148]">富裕商人の鏡所有率（1725年）</span>
               <span className="font-bold text-[#1E6F7A] tabular-nums">
                 {latestTrend.wealthyMerchantMirror}%
               </span>

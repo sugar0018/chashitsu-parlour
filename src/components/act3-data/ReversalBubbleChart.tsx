@@ -285,7 +285,7 @@ export function ReversalBubbleChart() {
       <div className="px-5 sm:px-7 pt-5 pb-4 border-b border-[#EFE8DF]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
               2. 資産の額と茶器の所有率（逆転をチェック）
             </h3>
             <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">

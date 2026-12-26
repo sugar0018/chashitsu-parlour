@@ -22,7 +22,7 @@ export function LightingComparison() {
         <div className="max-w-3xl mx-auto space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+              <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
                 昼 ⇄ 夜 ライティング比較
               </h3>
               <p className="text-xs text-[#5E5148]">
@@ -88,10 +88,10 @@ export function LightingComparison() {
         paneClassName="px-5 py-7 sm:px-8 sm:py-8 lg:px-12"
         jpContent={
           <div className="w-full max-w-[540px] mx-auto space-y-2.5">
-            <div className="rounded-xl overflow-hidden border-2 border-[#C2D6BC] bg-white shadow-xs">
+            <div className="rounded-xl overflow-hidden border-2 border-[#B6A994] bg-[#EAE3D7] p-1.5 shadow-xs">
               <svg
                 viewBox="0 0 480 260"
-                className="w-full h-auto block"
+                className="w-full h-auto block rounded-lg"
                 role="img"
                 aria-label="日本の茶室立面図。木軸フレーム、下地窓と障子、土壁、床の間の掛軸と花入、風炉釜、畳、夜咄の手燭と石灯籠。"
               >
@@ -111,8 +111,8 @@ export function LightingComparison() {
                   </linearGradient>
                 </defs>
 
-                {/* 土壁ベース */}
-                <rect width="480" height="260" fill="#7D705F" />
+                {/* 土壁ベース（落ち着いた陰影トーン） */}
+                <rect width="480" height="260" fill="#63594C" />
                 <rect width="480" height="260" fill="#181614" opacity={jpWallDarkness} />
 
                 {/* 柱・長押・天井の木軸フレーム */}

@@ -18,7 +18,12 @@ export function Act2DevicesSection() {
         headingId="act2-heading"
         chapterCode="ACT 02"
         badge="Act 2｜装置"
-        title="組み合わせと箱書 vs 揃えの茶器とカタログ"
+        title={
+          <>
+            <span className="inline-block">組み合わせと箱書 vs </span>
+            <span className="inline-block">揃えの茶器とカタログ</span>
+          </>
+        }
         lead="お茶の道具の価値はどう決められたのでしょう。一点ごとの「来歴」を大切にした日本と、「機能的なセット」を広げたイギリスを比べます。"
         scopeNote={
           <ScopeNote
@@ -48,7 +53,15 @@ export function Act2DevicesSection() {
         summaryContent={
           <ComparisonSummaryBox
             badge="Act 2 比較まとめ"
-            headline="どちらも「道具一式」で市場を広げつつ、価値のつけ方が対照的です"
+            headline={
+              <>
+                <span className="inline-block">どちらも</span>
+                <span className="inline-block">「道具の市場」を</span>
+                <span className="inline-block">広げつつ、</span>
+                <span className="inline-block">価値のつけ方が</span>
+                <span className="inline-block">対照的です</span>
+              </>
+            }
             commonBody="18世紀になると、日本でもイギリスでもお茶は葉っぱだけの飲み物ではなくなりました。本やカタログの出版、価格情報、専用の器や家具、そして職人の技までが組み合わさり、都市の市場の中でまるごと楽しまれる「モノの文化」になっていました。"
             jpTitle="日本｜一点ごとの「取り合わせ」と積み上がる「箱書」"
             jpBody="16世紀の「道具を減らす」理想とは打って変わり、18世紀には名物記の出版や豪商の道具帳、借りて鑑賞する借覧ブームが広がりました。価値の中心は揃いのセットではなく、その席ごとの組み合わせ（取り合わせ）と、歴代家元が外箱・中箱・内箱へと書き継ぐ箱書（鑑定の来歴）にありました。出入り職方との連携で新しい名物が生まれた一方、高騰への批判も起きていました。"

@@ -17,7 +17,7 @@ export function BackstageXRaySlider() {
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
           <span>イギリス｜表舞台の裏側</span>
         </p>
-        <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
+        <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
           <ScanEye className="w-4 h-4 text-[#1E6F7A]" aria-hidden="true" />
           <span>X-Rayスライダー：見えない家事労働</span>
         </h3>

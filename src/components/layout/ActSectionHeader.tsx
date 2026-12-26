@@ -4,7 +4,7 @@ interface ActSectionHeaderProps {
   headingId: string;
   chapterCode: string;
   badge: string;
-  title: string;
+  title: ReactNode;
   lead: string;
   scopeNote?: ReactNode;
 }
@@ -38,7 +38,7 @@ export function ActSectionHeader({
 
           <h2
             id={headingId}
-            className="font-heading-jp text-2xl sm:text-[34px] font-semibold text-[#2B211B] leading-snug"
+            className="font-heading-jp jp-heading-wrap text-2xl sm:text-[34px] font-semibold text-[#2B211B] leading-snug"
           >
             {title}
           </h2>

@@ -25,7 +25,7 @@ export function StructureDiagram() {
               <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
               <span>日本｜2階建てのしくみ</span>
             </p>
-            <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
               {jp.type}
             </h3>
           </div>
@@ -80,7 +80,7 @@ export function StructureDiagram() {
               <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
               <span>イギリス｜横のネットワーク</span>
             </p>
-            <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B]">
+            <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
               {uk.type}
             </h3>
           </div>

@@ -18,7 +18,7 @@ export function TeaThingsAnatomy() {
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
           <span>イギリス｜道具のしくみ</span>
         </p>
-        <h3 className="font-heading-jp text-lg sm:text-xl font-semibold text-[#2B211B]">
+        <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
           ティーセットの機能解剖（4つのピン）
         </h3>
         <p className="text-xs leading-relaxed text-[#5E5148]">

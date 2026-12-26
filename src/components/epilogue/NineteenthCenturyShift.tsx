@@ -13,7 +13,7 @@ export function NineteenthCenturyShift() {
     <div className="bg-[#FAF8F5] text-[#2B211B] border-t border-[#DFD3C6] py-12 sm:py-14 px-4 sm:px-8">
       <div className="max-w-[1320px] mx-auto space-y-8">
         <header className="text-center max-w-2xl mx-auto space-y-2">
-          <h3 className="font-heading-jp text-2xl sm:text-3xl font-semibold text-[#2B211B]">
+          <h3 className="font-heading-jp jp-heading-wrap text-2xl sm:text-3xl font-semibold text-[#2B211B]">
             19世紀の変化：今のイメージができた頃
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed text-[#5E5148]">

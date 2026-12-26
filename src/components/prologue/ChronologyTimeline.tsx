@@ -16,7 +16,7 @@ export function ChronologyTimeline({ isFlipped }: ChronologyTimelineProps) {
     <div className="bg-white text-[#2B211B] border-t border-[#DFD3C6] py-11 sm:py-14 px-4 sm:px-8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-7">
-          <h3 className="font-heading-jp text-xl sm:text-2xl font-semibold text-[#2B211B] mb-2">
+          <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] mb-2">
             なぜイメージがすれ違っているのか
           </h3>
           <p className="text-xs sm:text-sm text-[#5E5148] max-w-2xl mx-auto leading-relaxed">
