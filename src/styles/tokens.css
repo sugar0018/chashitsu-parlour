@@ -1,0 +1,130 @@
+:root {
+  --font-jp-serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-uk-serif: 'Cormorant Garamond', 'Shippori Mincho', serif;
+  --font-jp-sans: 'Noto Sans JP', sans-serif;
+  --font-uk-sans: 'Inter', 'Noto Sans JP', sans-serif;
+
+  --progress-bar-height: 76px;
+
+  /* ベース＆共通（白ベース × 茶色アクセント） */
+  --gallery-bg: #FFFFFF;
+  --gallery-soft: #FAF8F5;
+  --gallery-surface: #FFFFFF;
+  --gallery-sand: #F5F0E8;
+  --gallery-border: #DFD3C6;
+  --gallery-ink: #2B211B;
+  --gallery-ink-muted: #5E5148;
+  --brown-primary: #6E4B3A;
+  --brown-mid: #8C624C;
+  --brown-soft: #EDE3D8;
+
+  /* 日本側アクセント（抹茶イメージの緑系） */
+  --jp-accent: #4A6B46;
+  --jp-accent-dark: #334E30;
+  --jp-accent-light: #7E9E77;
+  --jp-bg: #F4F8F2;
+  --jp-tint: #E6F0E3;
+  --jp-border: #C2D6BC;
+
+  /* イギリス側アクセント（フォートナム＆メイソン＝Eau de Nil の青系） */
+  --uk-accent: #1E6F7A;
+  --uk-accent-eau: #5FA8B0;
+  --uk-accent-eau-light: #7AC0C6;
+  --uk-accent-dark: #14525B;
+  --uk-bg: #F2F9FA;
+  --uk-tint: #E2F2F4;
+  --uk-border: #B2D8DC;
+
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --progress-bar-height: 82px;
+  }
+}
+
+/* 左ペイン：18世紀 日本（白ベース × 抹茶緑） */
+.theme-jp {
+  --bg-primary: var(--jp-bg);
+  --bg-surface: #FFFFFF;
+  --bg-elevated: var(--jp-tint);
+  --text-primary: var(--gallery-ink);
+  --text-secondary: var(--gallery-ink-muted);
+  --accent-primary: var(--jp-accent);
+  --accent-text: var(--jp-accent-dark);
+  --accent-muted: var(--jp-accent-light);
+  --border-subtle: var(--jp-border);
+  --font-heading: var(--font-jp-serif);
+  --font-body: var(--font-jp-sans);
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* 右ペイン：18世紀 イギリス（白ベース × F&M青） */
+.theme-uk {
+  --bg-primary: var(--uk-bg);
+  --bg-surface: #FFFFFF;
+  --bg-elevated: var(--uk-tint);
+  --text-primary: var(--gallery-ink);
+  --text-secondary: var(--gallery-ink-muted);
+  --accent-primary: var(--uk-accent);
+  --accent-eau: var(--uk-accent-eau);
+  --accent-text: var(--uk-accent-dark);
+  --border-subtle: var(--uk-border);
+  --font-heading: var(--font-uk-serif);
+  --font-body: var(--font-uk-sans);
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.font-heading-jp {
+  font-family: var(--font-jp-serif);
+}
+
+.font-heading-uk {
+  font-family: var(--font-uk-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.font-sans-jp {
+  font-family: var(--font-jp-sans);
+}
+
+.font-sans-uk {
+  font-family: var(--font-uk-sans);
+}
+
+.exhibition-section {
+  scroll-margin-top: calc(var(--progress-bar-height) + 8px);
+}
+
+/* 3Dフリップカード（Prologue） */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: #FAF8F5;
+    color: #2B211B;
+    font-family: var(--font-jp-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #2B211B;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6E4B3A;
+    outline-offset: 2px;
+  }
+
+  .theme-jp :focus-visible {
+    outline-color: #4A6B46;
+  }
+
+  .theme-uk :focus-visible {
+    outline-color: #1E6F7A;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Recharts の基準線・背景ハイライト領域が散布図バブルのホバーを遮らないようにする */
+.recharts-reference-area,
+.recharts-reference-line {
+  pointer-events: none;
+}
