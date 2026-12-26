@@ -1,4 +1,5 @@
 import { DualSplitLayout } from '../layout/DualSplitLayout';
+import { ComparisonSummaryBox } from '../common/ComparisonSummaryBox';
 import { EPILOGUE_STRUCTURES } from '../../data/exhibition';
 
 export function StructureDiagram() {
@@ -16,7 +17,6 @@ export function StructureDiagram() {
     <DualSplitLayout
       jpLabel="日本"
       ukLabel="イギリス"
-      summaryLabel="違いの理由"
       paneClassName="px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
       jpContent={
         <div className="w-full max-w-[560px] mx-auto space-y-4">
@@ -131,11 +131,16 @@ export function StructureDiagram() {
         </div>
       }
       summaryContent={
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-8 py-4 text-xs sm:text-[13px] leading-relaxed text-[#2B211B]">
-          <strong className="text-[#6E4B3A] mr-2">なぜ分かれたのか：</strong>
-          すでに長い伝統と師匠の系譜があった日本は「市場の上に家元が重なる2階建て」になり、
-          外から新しく入ってきたイギリスは「新聞・カタログ・お店・家庭がつながるネットワーク」になりました。
-        </div>
+        <ComparisonSummaryBox
+          badge="構造のまとめ"
+          headline="分かれ目の理由は「都市のしくみ」と「お茶が来た順番」にありました"
+          commonTitle="なぜ比べてみるとおもしろいのか"
+          commonBody="18世紀の日本とイギリスは、どちらも都市の暮らしが成熟し、お茶を通じてマナーや信用を育てる文化を生み出しました。しかし、同じ働きを持っていても「社会の中でどう広まり、誰がルールを保証するか」のかたちが対照的になりました。"
+          jpTitle="日本｜長い伝統の上に市場が重なった「2階建て」"
+          jpBody="16世紀以来の茶の湯の系譜が先にあったため、17世紀末以降の市場や出版の拡大は、既存の師匠のつながり（家元）と結びつきました。株仲間や暖簾、徒党禁止といった都市の枠組みの中で、政治から離れた擬似家族的な組織が文化をまとめる「重層構造」が育ちました。"
+          ukTitle="イギリス｜外来の商品から始まった「ネットワーク」"
+          ukBody="イギリスにとって茶は17世紀半ば以降に入ってきた新しい外国の飲み物で、先に伝統的な公認組織（家元のような存在）がありませんでした。そのため、新聞・家具カタログ・談話画・小売店・家庭での実践が横につながり、それぞれの場で「洗練された振る舞い」が作られる「分散構造」になりました。"
+        />
       }
     />
   );

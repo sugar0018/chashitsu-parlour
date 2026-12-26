@@ -3,7 +3,9 @@ import {
   OWNERSHIP_TREND_DATA,
   WEATHERILL_SUPPLEMENTAL_FACTS,
 } from '../../data/weatherillStats';
+import { ActSectionHeader } from '../layout/ActSectionHeader';
 import { ScopeNote } from '../layout/ScopeNote';
+import { ComparisonSummaryBox } from '../common/ComparisonSummaryBox';
 import { OwnershipTrendChart } from './OwnershipTrendChart';
 import { ReversalBubbleChart } from './ReversalBubbleChart';
 import { RegionalComparisonPanel } from './RegionalComparisonPanel';
@@ -47,36 +49,25 @@ export function Act3DataSection() {
   return (
     <section
       id="act3"
-      className="exhibition-section w-full bg-[#FAF8F5] text-[#2B211B] border-y border-[#DFD3C6] py-12 sm:py-16 px-4 sm:px-8"
+      className="exhibition-section w-full bg-[#FAF8F5] text-[#2B211B]"
       aria-labelledby="act3-heading"
     >
-      <div className="max-w-[1320px] mx-auto space-y-8 sm:space-y-10">
-        <header className="space-y-3">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#6E4B3A] text-white text-[11px] font-semibold">
-            Act 3｜データ
-          </span>
+      <ActSectionHeader
+        headingId="act3-heading"
+        chapterCode="ACT 03"
+        badge="Act 3｜データ"
+        title="実は、お金持ちの真似だけではなかった"
+        lead="イギリスの遺産目録（亡くなった時の持ち物リスト）を見ると、茶器を持っていたのは大資産家だけではありませんでした。仕事でお客さんを迎える街の人たちが、自分の必要に合わせて取り入れていた様子をデータで確認できます。"
+        scopeNote={
+          <ScopeNote
+            ukScope="1675–1725年の遺産目録データ（全体2,902件）と、1724–1754年の地方都市の個別記録。"
+            jpScope="日本には同じ形式の全国統計がないため、街の町人たちの動きと構造で比べます。"
+            sourceCaveat="目録に載らない品や貧しい世帯の欠落もあるため、数字と個別事例をあわせて見ます。"
+          />
+        }
+      />
 
-          <h2
-            id="act3-heading"
-            className="font-heading-jp text-2xl sm:text-3xl font-semibold text-[#2B211B] leading-tight"
-          >
-            実は、お金持ちの真似だけではなかった
-          </h2>
-
-          <p className="text-sm leading-[1.8] text-[#4A3E36] max-w-2xl">
-            イギリスの遺産目録（亡くなった時の持ち物リスト）を見ると、茶器を持っていたのは大資産家だけではありませんでした。
-            仕事でお客さんを迎える街の人たちが、自分の必要に合わせて取り入れていた様子をデータで確認できます。
-          </p>
-
-          <div className="max-w-2xl pt-1">
-            <ScopeNote
-              ukScope="1675–1725年の遺産目録データ（全体2,902件）と、1724–1754年の地方都市の個別記録。"
-              jpScope="日本には同じ形式の全国統計がないため、街の町人たちの動きと構造で比べます。"
-              sourceCaveat="目録に載らない品や貧しい世帯の欠落もあるため、数字と個別事例をあわせて見ます。"
-            />
-          </div>
-        </header>
-
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 pt-10 pb-10 space-y-8 sm:space-y-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {kpis.map((kpi) => (
             <div
@@ -95,21 +86,34 @@ export function Act3DataSection() {
         <OwnershipTrendChart />
         <ReversalBubbleChart />
         <RegionalComparisonPanel />
+      </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5148] pt-2 border-t border-[#DFD3C6]">
-          <span>出典：ウェザリル（1988）遺産目録統計・キャディック（2010/2013）地方事例</span>
-          <a
-            href="#epilogue"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('epilogue')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="inline-flex items-center gap-1 text-[#6E4B3A] font-semibold hover:underline underline-offset-2"
-          >
-            <span>詳しい文献リストは Epilogue へ</span>
-            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-        </div>
+      <ComparisonSummaryBox
+        badge="Act 3 比較まとめ"
+        headline="お茶を広めたのは上流階級の模倣ではなく、街で働く人たちの実践でした"
+        commonBody="「上流階級が流行らせたものを、庶民がただ真似して広がった」という説明だけでは、18世紀の普及はうまく説明できません。日英とも、商売や人づきあいで信用が求められる都市の暮らしの中で、自分たちに必要な道具や作法を選び取って広めたことが見えてきます。"
+        jpTitle="日本｜出版と道具帳で主体的に組み替えた町人たち"
+        jpBody="日本にはイギリスと同じ形の全国統計はありませんが、三都の町人が武家の作法をそのままコピーしていたわけではありません。名物記や価格表の本が市販され、豪商は道具帳をつけて資産と格式を管理し、さらに家元や七事式を通じて、町人どうしの交流に合う形へ主体的に作り変えていきました。"
+        ukTitle="イギリス｜資産額より「都市での仕事」がカギだった"
+        ukBody="遺産目録を見ると、資産が農村ジェントリ（£320）よりずっと少ない小売店主（£124・11%）、仕立屋（£56・13%）、宿屋・飲食店主（£151・17%）、流通・商業層（£162・10%）のほうが、茶器所有率でジェントリ（7%）を上回っていました。資産額がほぼ同じヨーマン（£165・1%）との差は決定的で、さらに1754年には遺産£17余りの手袋職人まで茶卓と茶箱を持っていたことがわかります。"
+        nextBridge="では、こうした茶室やティーテーブルの日常を、具体的に「どんな人たち」がどんなルールと役割で支えていたのでしょう。"
+        nextSectionId="act4"
+        nextSectionLabel="Act 4【人間】へ"
+      />
+
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5148]">
+        <span>出典：ウェザリル（1988）遺産目録統計・キャディック（2010/2013）地方事例</span>
+        <a
+          href="#epilogue"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('epilogue')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="inline-flex items-center gap-1 text-[#6E4B3A] font-semibold hover:underline underline-offset-2"
+        >
+          <span>詳しい文献リストは Epilogue へ</span>
+          <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

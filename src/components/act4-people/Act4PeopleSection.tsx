@@ -1,5 +1,7 @@
 import { DualSplitLayout } from '../layout/DualSplitLayout';
+import { ActSectionHeader } from '../layout/ActSectionHeader';
 import { ScopeNote } from '../layout/ScopeNote';
+import { ComparisonSummaryBox } from '../common/ComparisonSummaryBox';
 import { FuhakuDrawers } from './FuhakuDrawers';
 import { OrisueExperience } from './OrisueExperience';
 import { BungenAndOnnakuku } from './BungenAndOnnakuku';
@@ -10,38 +12,27 @@ export function Act4PeopleSection() {
   return (
     <section
       id="act4"
-      className="exhibition-section w-full border-t border-[#DFD3C6] bg-white"
+      className="exhibition-section w-full bg-white"
       aria-labelledby="act4-heading"
     >
-      <div className="bg-white px-4 sm:px-8 py-9 sm:py-11 border-b border-[#DFD3C6]">
-        <div className="max-w-[1320px] mx-auto space-y-3">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#6E4B3A] text-white text-[11px] font-semibold">
-            Act 4｜人間
-          </span>
-          <h2
-            id="act4-heading"
-            className="font-heading-jp text-2xl sm:text-3xl font-semibold text-[#2B211B] leading-tight"
-          >
-            家元と町人の交際 vs 夫婦と使用人の協力
-          </h2>
-          <p className="text-sm leading-[1.8] text-[#4A3E36] max-w-2xl">
-            どちらも「家の信用」や家族の役割がお茶の場を支えていました。
-            ただ、日本では家元という外部のつながりを、イギリスでは家庭内の分業を軸にしていた点が違います。
-          </p>
-          <div className="max-w-2xl pt-1">
-            <ScopeNote
-              jpScope="『不白筆記』（18世紀中葉〜後期）、『女九九乃声』（1787年）、豪商の家訓。"
-              ukScope="『スペクテイター』第10号、デフォー『完全なイギリス商人』、談話画3作品。"
-              sourceCaveat="談話画は理想的な家族の姿として描かれているため、裏側の労働は別の記録で補います。"
-            />
-          </div>
-        </div>
-      </div>
+      <ActSectionHeader
+        headingId="act4-heading"
+        chapterCode="ACT 04"
+        badge="Act 4｜人間"
+        title="家元と町人の交際 vs 夫婦と使用人の協力"
+        lead="どちらも「家の信用」や家族の役割がお茶の場を支えていました。ただ、日本では家元という外部のつながりを、イギリスでは家庭内の分業を軸にしていた点が違います。"
+        scopeNote={
+          <ScopeNote
+            jpScope="『不白筆記』（18世紀中葉〜後期）、『女九九乃声』（1787年）、豪商の家訓。"
+            ukScope="『スペクテイター』第10号、デフォー『完全なイギリス商人』、談話画3作品。"
+            sourceCaveat="談話画は理想的な家族の姿として描かれているため、裏側の労働は別の記録で補います。"
+          />
+        }
+      />
 
       <DualSplitLayout
         jpLabel="日本"
         ukLabel="イギリス"
-        summaryLabel="比較まとめ"
         paneClassName="px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
         jpContent={
           <div className="w-full max-w-[580px] mx-auto space-y-6">
@@ -57,12 +48,18 @@ export function Act4PeopleSection() {
           </div>
         }
         summaryContent={
-          <div className="max-w-[1100px] mx-auto px-4 sm:px-8 py-4 text-xs sm:text-[13px] leading-relaxed text-[#2B211B]">
-            <strong className="text-[#6E4B3A] mr-2">比較のポイント：</strong>
-            どちらの社会でも、お茶の席の評判は「家の信用」に直結していました。
-            日本は<span className="text-[#334E30] font-semibold">家元と七事式で町人どうしがつながり</span>、
-            イギリスは<span className="text-[#14525B] font-semibold">夫婦のおもてなしを使用人の裏方仕事が支える</span>形が整いました。
-          </div>
+          <ComparisonSummaryBox
+            badge="Act 4 比較まとめ"
+            headline="「家の信用」を守る気持ちは同じでも、役割の分け方が大きく異なります"
+            commonBody="18世紀の日本の商家でも、イギリスの中流家庭でも、お茶の席での評判は家族や商売の信用（暖簾やクレジット）に直結していました。そしてどちらの社会でも、女性が基礎的なマナーを身につけ、家の中で礼節や道具の管理を担うことが大切にされていました。"
+            jpTitle="日本｜外部の「家元」と町人どうしの水平なつながり"
+            jpBody="『不白筆記』に見られるように、家元は寸法や七事式を広く公開する一方で奥義は封印・焼却して権威を守りました。また七事式「花月」では折据のくじ引きで役割を入れ替え、身分を離れた同輩交際を楽しみました。商家の主人は現役中は分限を守って隠居後に茶を深め、一般の女性は流派に入らなくても『女九九乃声』のような市販の本で作法を学びました。"
+            ukTitle="イギリス｜家庭内の分業と「見えない裏方の仕事」"
+            ukBody="ホガースらの談話画が描くのは、知的な対話を取り持つ家長、茶葉の鍵と計量を預かる女主人、お湯を運ぶ使用人という家庭内の役割分担です。朝の新聞朗読や女主人の「白く滑らかな手」で演出された優雅な表舞台は、実は1〜2人の女性使用人による石炭煤の掃除、重い熱湯運び、磁器の湯水洗いという裏方の仕事に支えられていました。"
+            nextBridge="ここまで見てきた空間・道具・データ・人間の違いから、2つの社会全体のかたちを総括してみましょう。"
+            nextSectionId="epilogue"
+            nextSectionLabel="Epilogue【まとめ】へ"
+          />
         }
       />
     </section>
