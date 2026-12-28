@@ -23,7 +23,7 @@ export function StructureDiagram() {
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#334E30] flex items-center gap-2">
               <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
-              <span>日本｜2階建てのしくみ</span>
+              <span>日本｜市場と家元の二層構造</span>
             </p>
             <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
               {jp.type}
@@ -34,13 +34,13 @@ export function StructureDiagram() {
             <svg viewBox="0 0 460 280" className="w-full h-auto block" role="img" aria-label="日本の重層構造図解">
               <rect x="44" y="26" width="372" height="86" rx="10" fill="#E6F0E3" stroke="#4A6B46" strokeWidth="2.2" />
               <text x="230" y="54" textAnchor="middle" fill="#334E30" fontSize="13" fontWeight="700">
-                上層：家元制度（公認・ブランド）
+                上層：家元制度（公認・正統性の囲い込み）
               </text>
               <text x="230" y="76" textAnchor="middle" fill="#2B211B" fontSize="10.5">
-                相伝の権利 ／ 箱書・極書 ／ 好み物
+                相伝権の独占 ／ 箱書・極書 ／ 好み物
               </text>
               <text x="230" y="94" textAnchor="middle" fill="#4A3E36" fontSize="10">
-                先生と門弟のつながりをまとめる
+                中間教授層と門弟の擬制家族的秩序を統括
               </text>
 
               {[120, 230, 340].map((x) => (
@@ -50,9 +50,9 @@ export function StructureDiagram() {
                   <polygon points={`${x - 5},160 ${x},168 ${x + 5},160`} fill="#6E4B3A" />
                 </g>
               ))}
-              <rect x="145" y="128" width="170" height="24" rx="12" fill="#FFFFFF" stroke="#8C624C" strokeWidth="1.2" />
+              <rect x="135" y="128" width="190" height="24" rx="12" fill="#FFFFFF" stroke="#8C624C" strokeWidth="1.2" />
               <text x="230" y="144" textAnchor="middle" fill="#6E4B3A" fontSize="10" fontWeight="600">
-                昔からある師匠のつながり
+                先行する師承の系譜が媒介
               </text>
 
               <rect x="44" y="168" width="372" height="86" rx="10" fill="#F5F0E8" stroke="#8C624C" strokeWidth="2" />
@@ -60,15 +60,15 @@ export function StructureDiagram() {
                 下層：商業出版・道具市場
               </text>
               <text x="230" y="218" textAnchor="middle" fill="#2B211B" fontSize="10.5">
-                名物記・価格表・茶書・女訓書の広がり
+                名物記・価格表・茶書・女訓書の商業流通
               </text>
               <text x="230" y="236" textAnchor="middle" fill="#5E5148" fontSize="10">
-                町人や女性にも気軽に届く土台
+                町人層・流派外女性へ知識が拡散する基盤
               </text>
             </svg>
           </div>
 
-          <p className="text-xs leading-[1.8] text-[#4A3E36] rounded-lg bg-white border border-[#C2D6BC] p-3.5">
+          <p className="text-sm leading-[1.85] text-[#4A3E36] rounded-lg bg-white border border-[#C2D6BC] p-4">
             {jp.historicalOrder}
           </p>
         </div>
@@ -78,7 +78,7 @@ export function StructureDiagram() {
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#14525B] flex items-center gap-2">
               <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
-              <span>イギリス｜横のネットワーク</span>
+              <span>イギリス｜横断的な商業・言説ネットワーク</span>
             </p>
             <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
               {uk.type}
@@ -103,12 +103,12 @@ export function StructureDiagram() {
                 )),
               )}
 
-              <circle cx="230" cy="148" r="38" fill="#E2F2F4" stroke="#8C624C" strokeWidth="1.6" strokeDasharray="3 3" />
+              <circle cx="230" cy="148" r="40" fill="#E2F2F4" stroke="#8C624C" strokeWidth="1.6" strokeDasharray="3 3" />
               <text x="230" y="144" textAnchor="middle" fill="#6E4B3A" fontSize="9.5" fontWeight="700">
-                ひとつの
+                一元的公認組織
               </text>
               <text x="230" y="157" textAnchor="middle" fill="#6E4B3A" fontSize="9.5" fontWeight="700">
-                家元はいない
+                の不在
               </text>
 
               {pentagonCoords.map((node, idx) => (
@@ -125,21 +125,21 @@ export function StructureDiagram() {
             </svg>
           </div>
 
-          <p className="text-xs leading-[1.8] text-[#4A3E36] rounded-lg bg-white border border-[#B2D8DC] p-3.5">
+          <p className="text-sm leading-[1.85] text-[#4A3E36] rounded-lg bg-white border border-[#B2D8DC] p-4">
             {uk.historicalOrder}
           </p>
         </div>
       }
       summaryContent={
         <ComparisonSummaryBox
-          badge="構造のまとめ"
-          headline="分かれ目の理由は「都市のしくみ」と「お茶が来た順番」にありました"
-          commonTitle="なぜ比べてみるとおもしろいのか"
-          commonBody="18世紀の日本とイギリスは、どちらも都市の暮らしが成熟し、お茶を通じてマナーや信用を育てる文化を生み出しました。しかし、同じ働きを持っていても「社会の中でどう広まり、誰がルールを保証するか」のかたちが対照的になりました。"
-          jpTitle="日本｜長い伝統の上に市場が重なった「2階建て」"
-          jpBody="16世紀以来の茶の湯の系譜が先にあったため、17世紀末以降の市場や出版の拡大は、既存の師匠のつながり（家元）と結びつきました。株仲間や暖簾、徒党禁止といった都市の枠組みの中で、政治から離れた擬似家族的な組織が文化をまとめる「重層構造」が育ちました。"
-          ukTitle="イギリス｜外来の商品から始まった「ネットワーク」"
-          ukBody="イギリスにとって茶は17世紀半ば以降に入ってきた新しい外国の飲み物で、先に伝統的な公認組織（家元のような存在）がありませんでした。そのため、新聞・家具カタログ・談話画・小売店・家庭での実践が横につながり、それぞれの場で「洗練された振る舞い」が作られる「分散構造」になりました。"
+          badge="構造の総括"
+          headline="分岐を規定した二要因：「都市社会の編成原理」と「茶の受容順序」"
+          commonTitle="比較史的意義"
+          commonBody="18世紀の日本とイギリスは、ともに都市商業社会の成熟を背景に、茶を媒介として礼節（シヴィリティー／ポライトネス）と社会的信用を育む文化を形成しました。しかし、同一の社会的機能を担いながらも、規範を保証し流通させる媒介構造は対照的な形態をとりました。"
+          jpTitle="日本｜先行する師承系譜と市場拡大が結合した「重層構造」"
+          jpBody="16世紀以来の茶の湯の系譜が先行して存在したため、17世紀末以降の出版・道具市場の拡大は既存の師承関係を核とする家元制度と結合しました。株仲間・暖簾・大店「出入中」・幕府の徒党禁止という都市的枠組みの中で、非政治的かつ擬制家族的な媒介組織が文化を統括する「重層構造」が成立しました。"
+          ukTitle="イギリス｜外来商品の市場流入から形成された「分散構造」"
+          ukBody="イギリスにとって茶は17世紀半ば以降に流入した新奇な外来商品であり、先行する伝統的公認組織が存在しませんでした。その結果、定期刊行物・家具意匠書・談話画・開放的な小売市場・私宅パーラーの実践が横断的に連動し、一元的な権威を欠いたまま「ポライトネス」の規範を流通させる「分散構造」が形成されました。"
         />
       }
     />

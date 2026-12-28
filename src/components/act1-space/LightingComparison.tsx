@@ -25,8 +25,8 @@ export function LightingComparison() {
               <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
                 昼 ⇄ 夜 ライティング比較
               </h3>
-              <p className="text-xs text-[#5E5148]">
-                スライダーを動かして、昼と夜の光の違いを見比べてみましょう。
+              <p className="text-sm text-[#5E5148]">
+                スライダーを操作し、昼間と夜間の採光・反射構造の日英差を比較できます。
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DFD3C6] text-xs font-semibold text-[#6E4B3A] self-start sm:self-auto">
@@ -192,12 +192,12 @@ export function LightingComparison() {
                 </text>
               </svg>
             </div>
-            <p className="text-xs leading-relaxed text-[#4A3E36]">
+            <p className="text-sm leading-[1.8] text-[#4A3E36]">
               {nightPct < 35
-                ? '昼：直射日光を避けた北窓と障子が光を和らげ、土壁が光を落ち着かせます。'
+                ? '昼：直射日光を避けた北向きの下地窓と和紙障子が外光を和らげ、聚楽土の壁が照度を落ち着かせます。'
                 : nightPct < 70
-                  ? '夕方：外が暗くなり始めると、室内の手燭の小さな火が少しずつ浮かび上がります。'
-                  : '夜：夜の茶会（夜咄）では、灯籠と手燭が照らす限られた場所だけを楽しみます。'}
+                  ? '夕方：外光が弱まるとともに、室内の手燭が点前座と道具の輪郭をわずかに浮かび上がらせます。'
+                  : '夜：夜の茶会（夜咄）では、露地の石灯籠と室内の手燭が照らす限られた陰影の範囲を味わいました。'}
             </p>
           </div>
         }
@@ -274,43 +274,45 @@ export function LightingComparison() {
                 </text>
 
                 {/* チッペンデール風茶卓＋青絵中国磁器＋三脚アルコールランプ銀ケトル */}
-                <circle cx="292" cy="186" r="82" fill="url(#uk-lamp-glow-3)" />
-                <rect x="196" y="192" width="184" height="9" rx="2" fill="#6E4B3A" />
-                {/* 立ち上がり縁 */}
-                <rect x="196" y="185" width="184" height="7" fill="none" stroke="#8C624C" strokeWidth="1.2" />
-                <path d="M 218 201 C 210 218 222 232 214 240" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
-                <path d="M 358 201 C 366 218 354 232 362 240" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
+                <g transform="translate(0,-10)">
+                  <circle cx="292" cy="186" r="82" fill="url(#uk-lamp-glow-3)" />
+                  <rect x="196" y="192" width="184" height="9" rx="2" fill="#6E4B3A" />
+                  {/* 立ち上がり縁 */}
+                  <rect x="196" y="185" width="184" height="7" fill="none" stroke="#8C624C" strokeWidth="1.2" />
+                  <path d="M 218 201 C 210 216 222 228 214 236" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
+                  <path d="M 358 201 C 366 216 354 228 362 236" fill="none" stroke="#6E4B3A" strokeWidth="5" strokeLinecap="round" />
 
-                {/* 無取っ手中国磁器（青絵付）×2 */}
-                {[234, 272].map((cx) => (
-                  <g key={cx}>
-                    <ellipse cx={cx} cy="190" rx="15" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
-                    <path d={`M ${cx - 9} 175 C ${cx - 9} 187 ${cx - 4} 190 ${cx} 190 C ${cx + 4} 190 ${cx + 9} 187 ${cx + 9} 175 Z`} fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
-                    <line x1={cx - 8} y1="181" x2={cx + 8} y2="181" stroke="#5FA8B0" strokeWidth="1.1" strokeDasharray="2 2" />
+                  {/* 無取っ手中国磁器（青絵付）×2 */}
+                  {[234, 272].map((cx) => (
+                    <g key={cx}>
+                      <ellipse cx={cx} cy="190" rx="15" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1" />
+                      <path d={`M ${cx - 9} 175 C ${cx - 9} 187 ${cx - 4} 190 ${cx} 190 C ${cx + 4} 190 ${cx + 9} 187 ${cx + 9} 175 Z`} fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.1" />
+                      <line x1={cx - 8} y1="181" x2={cx + 8} y2="181" stroke="#5FA8B0" strokeWidth="1.1" strokeDasharray="2 2" />
+                    </g>
+                  ))}
+
+                  {/* 三脚アルコールランプ台上の銀ケトル */}
+                  <g transform="translate(330,174)">
+                    <rect x="-12" y="11" width="24" height="5" rx="1" fill="#C9C5BD" stroke="#14525B" strokeWidth="0.9" />
+                    <circle cx="0" cy="11" r="3" fill="#FFE6A8" opacity={0.3 + ukSconceIntensity * 0.7} />
+                    <ellipse cx="0" cy="-2" rx="17" ry="13" fill="#E3EDF0" stroke="#14525B" strokeWidth="1.4" />
+                    <path d="M -14 -9 Q 0 -28 14 -9" fill="none" stroke="#14525B" strokeWidth="2.2" />
+                    <path d="M 16 -2 Q 24 -6 26 -13" fill="none" stroke="#14525B" strokeWidth="2" strokeLinecap="round" />
+                    <ellipse cx="-6" cy="-5" rx="4" ry="7" fill="#FFFFFF" opacity={0.55 + (ukDaylightOpacity + ukSconceIntensity) * 0.25} />
                   </g>
-                ))}
-
-                {/* 三脚アルコールランプ台上の銀ケトル */}
-                <g transform="translate(330,174)">
-                  <rect x="-12" y="11" width="24" height="5" rx="1" fill="#C9C5BD" stroke="#14525B" strokeWidth="0.9" />
-                  <circle cx="0" cy="11" r="3" fill="#FFE6A8" opacity={0.3 + ukSconceIntensity * 0.7} />
-                  <ellipse cx="0" cy="-2" rx="17" ry="13" fill="#E3EDF0" stroke="#14525B" strokeWidth="1.4" />
-                  <path d="M -14 -9 Q 0 -28 14 -9" fill="none" stroke="#14525B" strokeWidth="2.2" />
-                  <path d="M 16 -2 Q 24 -6 26 -13" fill="none" stroke="#14525B" strokeWidth="2" strokeLinecap="round" />
-                  <ellipse cx="-6" cy="-5" rx="4" ry="7" fill="#FFFFFF" opacity={0.55 + (ukDaylightOpacity + ukSconceIntensity) * 0.25} />
                 </g>
 
-                <text x="286" y="248" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="10" fontWeight="600">
+                <text x="286" y="250" textAnchor="middle" fill={nightPct > 55 ? '#F2F9FA' : '#14525B'} fontSize="10" fontWeight="600">
                   {nightPct >= 50 ? '燭台の反射と保温ランプの輝き' : '窓・鏡・白磁・銀器で明るく演出'}
                 </text>
               </svg>
             </div>
-            <p className="text-xs leading-relaxed text-[#4A3E36]">
+            <p className="text-sm leading-[1.8] text-[#4A3E36]">
               {nightPct < 35
-                ? '昼：大きな窓の光を鏡・白磁・銀器に反射させ、部屋全体を明るく見せます。'
+                ? '昼：大型の上げ下げ窓からの自然光を壁面鏡・中国白磁・銀器へ反射させ、室内を明るく可視化します。'
                 : nightPct < 70
-                  ? '夕方：カーテンを閉める頃、鏡の左右の燭台（ろうそく立て）に火が入ります。'
-                  : '夜：鏡に映る燭台の光と卓上の保温ランプが、銀器や磁器を華やかに照らします。'}
+                  ? '夕方：カーテンを閉じる頃、壁面鏡の左右に設えた真鍮燭台へ火が灯ります。'
+                  : '夜：鏡面で増幅された燭台の光と卓上の保温用アルコールランプが、銀器と磁器を華やかに照らします。'}
             </p>
           </div>
         }

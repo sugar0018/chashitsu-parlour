@@ -22,14 +22,14 @@ export function HakogakiUnpack() {
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[#334E30] flex items-center gap-2">
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
-          <span>日本｜箱書の重なり</span>
+          <span>日本｜来歴の重層化</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
           <Box className="w-4 h-4 text-[#4A6B46]" aria-hidden="true" />
           <span>箱書アンパック：黒茶碗「烏帽子」</span>
         </h3>
-        <p className="text-xs leading-relaxed text-[#5E5148]">
-          新しい茶碗に歴代の家元が箱書き（鑑定のサイン）を重ねていくことで、由緒が作られました。スライダーで箱を開けてみましょう。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          新作の茶碗に歴代家元が箱書（極書・鑑定）を書き継ぐことで、由緒と市場価値が重層的に形成されました。スライダーで桐箱の層を展開できます。
         </p>
       </div>
 
@@ -266,23 +266,23 @@ export function HakogakiUnpack() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#C2D6BC] p-4 space-y-1.5 shadow-xs"
+          className="rounded-lg bg-white border border-[#C2D6BC] p-4 sm:p-5 space-y-2 shadow-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-[#2B211B]">
               {activeLayer.layerName}：{activeLayer.inscription}
             </p>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#E6F0E3] text-[#334E30] font-medium">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#E6F0E3] text-[#334E30] font-medium">
               {activeLayer.author}（{activeLayer.era}）
             </span>
           </div>
-          <p className="text-xs leading-[1.75] text-[#4A3E36]">{activeLayer.description}</p>
+          <p className="text-sm leading-[1.8] text-[#4A3E36]">{activeLayer.description}</p>
         </motion.div>
       </AnimatePresence>
 
-      <div className="rounded-lg bg-[#F5F0E8] border border-[#DFD3C6] p-3 text-[11px] leading-relaxed text-[#5E5148]">
-        <strong className="text-[#6E4B3A]">ひとこと：</strong>
-        こうした書付で道具が高額になりすぎることには、同時代の藪内竹心らから批判もありました。
+      <div className="rounded-lg bg-[#F5F0E8] border border-[#DFD3C6] p-3.5 text-xs leading-[1.75] text-[#4A3E36]">
+        <strong className="text-[#6E4B3A]">同時代批判：</strong>
+        家元の書付による道具価格の高騰に対しては、同時代の藪内竹心（『源流茶話』等）をはじめとする批判的言説も存在しました（神津 2009／熊倉ほか 2014 参照）。
       </div>
 
       {sonyuSource?.url && (

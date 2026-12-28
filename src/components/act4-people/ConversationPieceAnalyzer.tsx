@@ -105,8 +105,11 @@ function PaintingCompositionSvg({ pieceId, gazeKey }: { pieceId: string; gazeKey
             {/* 卓上の給仕盆と磁器ポット */}
             <ellipse cx="26" cy="-4" rx="34" ry="7" fill="#DCE8EB" stroke="#14525B" strokeWidth="1" />
             <ellipse cx="24" cy="-12" rx="11" ry="9" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.2" />
-            <text x="0" y="130" textAnchor="middle" fill="#14525B" fontSize="11.5" fontWeight="700">
-              軽量三脚茶卓（白いテーブルクロス）
+            <text x="0" y="34" textAnchor="middle" fill="#14525B" fontSize="10.5" fontWeight="700">
+              軽量三脚茶卓
+            </text>
+            <text x="0" y="48" textAnchor="middle" fill="#5E5148" fontSize="9" fontWeight="600">
+              （白いテーブルクロス）
             </text>
           </g>
 
@@ -119,12 +122,14 @@ function PaintingCompositionSvg({ pieceId, gazeKey }: { pieceId: string; gazeKey
             <ellipse cx="-20" cy="24" rx="12" ry="4" fill="#FFFFFF" stroke="#1E6F7A" strokeWidth="1.3" />
           </g>
 
-          {/* 卓下の鍵穴付き茶箱 */}
-          <g transform="translate(414,412)">
+          {/* 卓下〜女主人足元の鍵穴付き茶箱 */}
+          <g transform="translate(462,408)">
             <rect x="0" y="0" width="44" height="28" rx="2" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.4" />
             <rect x="18" y="8" width="8" height="8" fill="#E8C988" />
             <circle cx="22" cy="11" r="1.4" fill="#2B211B" />
-            <text x="22" y="42" textAnchor="middle" fill="#6E4B3A" fontSize="9.5" fontWeight="700">鍵付茶箱</text>
+            <text x="22" y="43" textAnchor="middle" fill="#6E4B3A" fontSize="10" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3">
+              鍵付茶箱
+            </text>
           </g>
 
           {/* 人物5：サミュエル・ストロード大佐（青い軍服・赤いズボン・杖・パグ犬） */}
@@ -245,7 +250,8 @@ function PaintingCompositionSvg({ pieceId, gazeKey }: { pieceId: string; gazeKey
           {/* 補給動線 */}
           <path d="M 702 278 L 466 278" fill="none" stroke="#1E6F7A" strokeWidth="2.5" strokeDasharray="6 5" />
           <polygon points="472,272 458,278 472,284" fill="#1E6F7A" />
-          <text x="582" y="266" textAnchor="middle" fill="#14525B" fontSize="11" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="3">
+          <rect x="480" y="246" width="204" height="22" rx="11" fill="#FFFFFF" fillOpacity="0.94" stroke="#B2D8DC" strokeWidth="1.2" />
+          <text x="582" y="261" textAnchor="middle" fill="#14525B" fontSize="11" fontWeight="700">
             台所から補給用のお湯を運ぶ流れ
           </text>
         </g>
@@ -326,10 +332,11 @@ function PaintingCompositionSvg({ pieceId, gazeKey }: { pieceId: string; gazeKey
             <circle cx="24" cy="-16" r="11" fill="#C9A276" />
           </g>
 
-          {/* 母から娘への同じ指先（継承ライン） */}
-          <path d="M 184 222 Q 372 150 554 214" fill="none" stroke="#7AC0C6" strokeWidth="2.4" strokeDasharray="6 4" />
-          <text x="372" y="168" textAnchor="middle" fill="#E2F2F4" fontSize="12" fontWeight="600">
-            同じ指先（母から娘へ正しいマナーを受け継ぐ）
+          {/* 母から娘への同じ指先（継承ライン：父親の帽子を避けて上部背景へ配置） */}
+          <path d="M 162 192 Q 372 72 572 172" fill="none" stroke="#7AC0C6" strokeWidth="2.4" strokeDasharray="6 4" />
+          <rect x="218" y="76" width="320" height="24" rx="12" fill="#182426" fillOpacity="0.9" stroke="#7AC0C6" strokeWidth="1.1" />
+          <text x="378" y="92" textAnchor="middle" fill="#E2F2F4" fontSize="11.5" fontWeight="600">
+            同じ指先（母から娘へ正しい作法を受け継ぐ）
           </text>
           <text x="410" y="452" textAnchor="middle" fill="#E2F2F4" fontSize="11">
             使用人を描かず、銀器・白磁のセットで家族だけでお茶を楽しめる構図
@@ -362,13 +369,13 @@ export function ConversationPieceAnalyzer() {
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[#14525B] flex items-center gap-2">
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
-          <span>イギリス｜家族とお茶の絵画</span>
+          <span>イギリス｜家族肖像と視覚表象</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          談話画（カンバセーション・ピース）の読み解き
+          談話画（カンバセーション・ピース）の構図分析
         </h3>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
-          3つの絵の番号を押して、家族や使用人の役割分担を見てみましょう。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          18世紀前半の喫茶談話画3作品から、家長・女主人・使用人の役割分担と空間構成をノード別に読み解きます。
         </p>
       </div>
 
@@ -390,7 +397,7 @@ export function ConversationPieceAnalyzer() {
               ].join(' ')}
             >
               <span className="block text-xs font-semibold leading-snug">{p.titleJa}</span>
-              <span className={`block text-[10px] mt-0.5 ${active ? 'text-[#E2F2F4]' : 'text-[#5E5148]'}`}>
+              <span className={`block text-[11px] mt-0.5 ${active ? 'text-[#E2F2F4]' : 'text-[#5E5148]'}`}>
                 {p.artist.split(' (')[0]}（{p.year}）
               </span>
             </button>
@@ -399,13 +406,13 @@ export function ConversationPieceAnalyzer() {
       </div>
 
       <div className="rounded-xl overflow-hidden bg-white border border-[#B2D8DC] shadow-xs">
-        <div className="px-3.5 py-2 bg-[#F2F9FA] border-b border-[#B2D8DC] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div className="px-3.5 py-2 bg-[#F2F9FA] border-b border-[#B2D8DC] flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-semibold text-[#2B211B]">
             {piece.titleJa}（{piece.titleEn}）
           </span>
           <div className="flex items-center gap-2">
             {!piece.hasFireplace && (
-              <span className="px-2 py-0.5 rounded-full bg-white border border-[#B2D8DC] text-[#14525B] font-semibold">
+              <span className="px-2 py-0.5 rounded-full bg-white border border-[#B2D8DC] text-[#14525B] font-semibold text-[11px]">
                 暖炉なし・茶卓中心
               </span>
             )}
@@ -413,7 +420,7 @@ export function ConversationPieceAnalyzer() {
               <button
                 type="button"
                 onClick={() => setGazeKey((k) => k + 1)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[#8C624C] text-[#6E4B3A] bg-white hover:bg-[#F5F0E8] font-medium"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-[#8C624C] text-[#6E4B3A] bg-white hover:bg-[#F5F0E8] font-medium text-[11px]"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>視線再生</span>
@@ -459,7 +466,7 @@ export function ConversationPieceAnalyzer() {
               onClick={() => setSelectedNodeId(node.id)}
               aria-pressed={active}
               className={[
-                'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-medium transition-colors',
+                'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors',
                 active
                   ? 'bg-[#1E6F7A] text-white border-[#1E6F7A]'
                   : 'bg-white text-[#2B211B] border-[#B2D8DC] hover:bg-[#E2F2F4]',
@@ -479,18 +486,18 @@ export function ConversationPieceAnalyzer() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#B2D8DC] p-4 space-y-1.5 shadow-xs"
+          className="rounded-lg bg-white border border-[#B2D8DC] p-4 sm:p-5 space-y-2 shadow-xs"
         >
-          <p className="text-[11px] font-semibold text-[#6E4B3A] flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-[#6E4B3A] flex items-center gap-1.5">
             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{activeNode.role}</span>
           </p>
           <h4 className="font-heading-jp text-base font-semibold text-[#2B211B]">
             {activeNode.actor}
           </h4>
-          <p className="text-xs leading-[1.75] text-[#4A3E36]">{activeNode.detail}</p>
-          <p className="text-[11px] text-[#5E5148] pt-2 border-t border-[#E2F2F4] leading-relaxed">
-            <strong className="text-[#14525B]">構図のポイント：</strong>
+          <p className="text-sm leading-[1.8] text-[#4A3E36]">{activeNode.detail}</p>
+          <p className="text-xs text-[#4A3E36] pt-2.5 border-t border-[#E2F2F4] leading-[1.75]">
+            <strong className="text-[#14525B]">構図上の要点：</strong>
             {piece.spatialKeyPoint}
           </p>
         </motion.div>

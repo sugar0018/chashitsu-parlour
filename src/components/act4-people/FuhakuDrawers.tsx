@@ -18,10 +18,10 @@ export function FuhakuDrawers() {
           <span>日本｜公開と秘伝</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          『不白筆記』の「見せるもの」と「隠すもの」
+          『不白筆記』における公開領域と秘伝領域の仕分け
         </h3>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
-          基本の型は誰でも学べるように残し、奥義は封印や焼却で守ることで家元の権威を保っていました。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          標準化可能な規矩・多人数稽古法を残す一方、奥義と所作の機微は別書封印・焼却で囲い込む家元制の二層構造を確認できます（西山松之助 1982 参照）。
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export function FuhakuDrawers() {
             setOpenShared(true);
             setOpenSealed(true);
           }}
-          className="px-2.5 py-1 rounded-full text-[11px] border border-[#C2D6BC] bg-white text-[#334E30] hover:bg-[#E6F0E3]"
+          className="px-3 py-1 rounded-full text-xs border border-[#C2D6BC] bg-white text-[#334E30] hover:bg-[#E6F0E3]"
         >
           両方開く
         </button>
@@ -42,9 +42,9 @@ export function FuhakuDrawers() {
             setOpenShared(true);
             setOpenSealed(false);
           }}
-          className="px-2.5 py-1 rounded-full text-[11px] border border-[#C2D6BC] bg-white text-[#334E30] hover:bg-[#E6F0E3]"
+          className="px-3 py-1 rounded-full text-xs border border-[#C2D6BC] bg-white text-[#334E30] hover:bg-[#E6F0E3]"
         >
-          公開のみ
+          公開領域のみ
         </button>
         <button
           type="button"
@@ -52,9 +52,9 @@ export function FuhakuDrawers() {
             setOpenShared(false);
             setOpenSealed(true);
           }}
-          className="px-2.5 py-1 rounded-full text-[11px] border border-[#DFD3C6] bg-white text-[#6E4B3A] hover:bg-[#F5F0E8]"
+          className="px-3 py-1 rounded-full text-xs border border-[#DFD3C6] bg-white text-[#6E4B3A] hover:bg-[#F5F0E8]"
         >
-          秘伝のみ
+          秘伝領域のみ
         </button>
       </div>
 
@@ -66,7 +66,7 @@ export function FuhakuDrawers() {
             aria-expanded={openShared}
             className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#F4F8F2] transition-colors"
           >
-            <span className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#334E30]">
+            <span className="flex items-center gap-2 text-sm font-semibold text-[#334E30]">
               <Unlock className="w-4 h-4 text-[#4A6B46] shrink-0" aria-hidden="true" />
               <span>{ACT4_FUHAKU_DRAWERS.shared.title}</span>
             </span>
@@ -81,16 +81,16 @@ export function FuhakuDrawers() {
                 transition={{ duration: 0.22 }}
                 className="overflow-hidden"
               >
-                <div className="px-4 pb-4 pt-3 border-t border-[#E6F0E3] space-y-2 text-xs">
+                <div className="px-4 pb-4 pt-3 border-t border-[#E6F0E3] space-y-2.5 text-sm">
                   <ul className="space-y-1.5 text-[#2B211B]">
                     {ACT4_FUHAKU_DRAWERS.shared.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 leading-relaxed">
+                      <li key={item} className="flex items-start gap-2 leading-[1.75]">
                         <span className="text-[#4A6B46] shrink-0 mt-0.5" aria-hidden="true">●</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[11px] leading-relaxed text-[#4A3E36] bg-[#F4F8F2] rounded p-2.5">
+                  <p className="text-xs leading-[1.75] text-[#4A3E36] bg-[#F4F8F2] rounded p-3">
                     {ACT4_FUHAKU_DRAWERS.shared.summary}
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export function FuhakuDrawers() {
             aria-expanded={openSealed}
             className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#FAF8F5] transition-colors"
           >
-            <span className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#6E4B3A]">
+            <span className="flex items-center gap-2 text-sm font-semibold text-[#6E4B3A]">
               <Lock className="w-4 h-4 text-[#8C624C] shrink-0" aria-hidden="true" />
               <span>{ACT4_FUHAKU_DRAWERS.sealed.title}</span>
             </span>
@@ -121,16 +121,16 @@ export function FuhakuDrawers() {
                 transition={{ duration: 0.22 }}
                 className="overflow-hidden"
               >
-                <div className="px-4 pb-4 pt-3 border-t border-[#EFE8DF] space-y-2 text-xs">
+                <div className="px-4 pb-4 pt-3 border-t border-[#EFE8DF] space-y-2.5 text-sm">
                   <ul className="space-y-1.5 text-[#2B211B]">
                     {ACT4_FUHAKU_DRAWERS.sealed.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 leading-relaxed">
+                      <li key={item} className="flex items-start gap-2 leading-[1.75]">
                         <span className="text-[#8C624C] shrink-0 mt-0.5" aria-hidden="true">◆</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[11px] leading-relaxed text-[#4A3E36] bg-[#F5F0E8] rounded p-2.5">
+                  <p className="text-xs leading-[1.75] text-[#4A3E36] bg-[#F5F0E8] rounded p-3">
                     {ACT4_FUHAKU_DRAWERS.sealed.summary}
                   </p>
                 </div>

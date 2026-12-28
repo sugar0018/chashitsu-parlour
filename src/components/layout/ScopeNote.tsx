@@ -13,7 +13,7 @@ interface ScopeNoteProps {
 }
 
 export function ScopeNote({
-  label = '時代・史料のメモ',
+  label = '対象時期・史料の注記（Scope Note）',
   jpScope,
   ukScope,
   sourceCaveat,
@@ -45,7 +45,7 @@ export function ScopeNote({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs sm:text-[13px] font-medium hover:bg-[#FAF8F5] transition-colors"
+        className="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left text-xs sm:text-sm font-medium hover:bg-[#FAF8F5] transition-colors"
       >
         <span className="flex items-center gap-2 min-w-0">
           <Info className={`w-4 h-4 shrink-0 ${badgeColor}`} aria-hidden="true" />
@@ -69,18 +69,18 @@ export function ScopeNote({
             className="overflow-hidden"
           >
             <dl
-              className={`px-3.5 pb-3.5 pt-2.5 border-t space-y-1.5 text-xs leading-relaxed text-[#5E5148] ${borderColor}`}
+              className={`px-4 pb-4 pt-3 border-t space-y-2 text-xs sm:text-[13px] leading-[1.75] text-[#4A3E36] ${borderColor}`}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-[72px_1fr] gap-0.5 sm:gap-2">
-                <dt className="font-semibold text-[#334E30]">日本</dt>
+              <div className="grid grid-cols-1 sm:grid-cols-[84px_1fr] gap-0.5 sm:gap-2">
+                <dt className="font-semibold text-[#334E30]">日本側対象</dt>
                 <dd>{jpScope}</dd>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-[72px_1fr] gap-0.5 sm:gap-2">
-                <dt className="font-semibold text-[#14525B]">イギリス</dt>
+              <div className="grid grid-cols-1 sm:grid-cols-[84px_1fr] gap-0.5 sm:gap-2">
+                <dt className="font-semibold text-[#14525B]">英国側対象</dt>
                 <dd>{ukScope}</dd>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-[72px_1fr] gap-0.5 sm:gap-2">
-                <dt className="font-semibold text-[#6E4B3A]">注意点</dt>
+              <div className="grid grid-cols-1 sm:grid-cols-[84px_1fr] gap-0.5 sm:gap-2">
+                <dt className="font-semibold text-[#6E4B3A]">史料上の留意</dt>
                 <dd>{sourceCaveat}</dd>
               </div>
             </dl>

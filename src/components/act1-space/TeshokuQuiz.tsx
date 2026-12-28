@@ -28,12 +28,12 @@ export function TeshokuQuiz() {
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#334E30] flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-[#4A6B46]" aria-hidden="true" />
-              <span>ミニクイズ｜日本の夜咄（よばなし）</span>
+              <span>史料検証｜日本の夜咄（よばなし）における照明規矩</span>
             </p>
             <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B]">
-              手燭（ろうそく立て）はどこに置く？
+              『不白筆記』に見る手燭の配置則
             </h3>
-            <p className="text-xs sm:text-sm text-[#4A3E36] max-w-2xl leading-relaxed">
+            <p className="text-sm text-[#4A3E36] max-w-2xl leading-[1.8]">
               {ACT1_TESHOKU_QUIZ.question}
             </p>
           </div>
@@ -45,7 +45,7 @@ export function TeshokuQuiz() {
               className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#C2D6BC] text-xs font-medium text-[#334E30] hover:bg-[#E6F0E3] self-start sm:self-auto"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>選び直す</span>
+              <span>選択をリセット</span>
             </button>
           )}
         </div>
@@ -204,7 +204,7 @@ export function TeshokuQuiz() {
               </motion.g>
 
               <text x="270" y="266" textAnchor="middle" fill="#C2D6BC" fontSize="9.5">
-                図の「A」か「B」をクリックして置いてみましょう（『不白筆記』の配置図を参照）
+                図上の「A」または「B」を選択すると配置が移動します（『不白筆記』配置図参照）
               </text>
             </svg>
           </div>
@@ -249,20 +249,20 @@ export function TeshokuQuiz() {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.15 }}
                   className={[
-                    'rounded-lg border p-4 text-xs leading-[1.8]',
+                    'rounded-lg border p-4 text-sm leading-[1.8]',
                     selectedOption.isCorrect
                       ? 'bg-[#E6F0E3] border-[#4A6B46] text-[#2B211B]'
                       : 'bg-[#F7EEE6] border-[#8C624C] text-[#2B211B]',
                   ].join(' ')}
                 >
                   <p className="font-bold text-sm mb-1">
-                    {selectedOption.isCorrect ? '正解！' : '惜しい！'}
+                    {selectedOption.isCorrect ? '定法に合致（正解）' : '定法と異なる配置（不正解）'}
                   </p>
                   <p>{selectedOption.feedback}</p>
                 </motion.div>
               ) : (
-                <div className="rounded-lg border border-dashed border-[#A6BFA0] bg-white p-4 text-xs leading-relaxed text-[#5E5148]">
-                  A か B を選ぶと、手燭が動いて『不白筆記』の解説が表示されます。
+                <div className="rounded-lg border border-dashed border-[#A6BFA0] bg-white p-4 text-sm leading-relaxed text-[#5E5148]">
+                  A または B を選択すると手燭の位置が移動し、『不白筆記』に基づく解説が表示されます。
                 </div>
               )}
             </AnimatePresence>

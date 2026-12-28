@@ -11,10 +11,10 @@ export function RegionalComparisonPanel() {
       <div className="lg:col-span-7 flex flex-col gap-3.5">
         <div>
           <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
-            地方の街で見つかった4つの実例（1724–1754年）
+            3. 1725年以降の地方都市における個別遺産目録事例（1724–1754年）
           </h3>
-          <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">
-            統計の時期が終わったあとも、地方の職人や未亡人の家に茶卓や茶箱が広がっていました。
+          <p className="text-sm text-[#4A3E36] mt-1 leading-relaxed">
+            Weatherill統計の対象期以降も、地方都市の寡婦や小規模職人世帯へ茶卓・茶箱・銀茶器が浸透していたことが確認されます（Caddick 2010/2013）。
           </p>
         </div>
 
@@ -22,16 +22,16 @@ export function RegionalComparisonPanel() {
           {REGIONAL_MICRO_CASES.map((micro) => (
             <article
               key={`${micro.year}-${micro.person}`}
-              className="rounded-xl bg-white border border-[#B2D8DC] p-4 shadow-xs flex flex-col justify-between gap-2.5"
+              className="rounded-xl bg-white border border-[#B2D8DC] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-2.5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1E6F7A] text-white text-[11px] font-semibold tabular-nums">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#1E6F7A] text-white text-xs font-semibold tabular-nums">
                     {micro.year}年
                   </span>
                   {micro.estateValue && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A] border border-[#DFD3C6] text-[11px] font-semibold tabular-nums">
-                      遺産 {micro.estateValue}
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A] border border-[#DFD3C6] text-xs font-semibold tabular-nums">
+                      遺産評価額 {micro.estateValue}
                     </span>
                   )}
                 </div>
@@ -39,7 +39,7 @@ export function RegionalComparisonPanel() {
                 <h4 className="font-heading-jp text-base font-semibold text-[#2B211B] leading-snug">
                   {micro.person}
                 </h4>
-                <p className="text-xs text-[#5E5148] mt-0.5 flex items-center gap-1 flex-wrap">
+                <p className="text-xs text-[#5E5148] mt-1 flex items-center gap-1 flex-wrap">
                   <span>{micro.occupation}</span>
                   <span aria-hidden="true">／</span>
                   <span className="inline-flex items-center gap-0.5">
@@ -48,11 +48,11 @@ export function RegionalComparisonPanel() {
                   </span>
                 </p>
 
-                <ul className="flex flex-wrap gap-1 mt-2.5" aria-label="記録された主な茶器・家具">
+                <ul className="flex flex-wrap gap-1.5 mt-3" aria-label="記録された主な茶器・家具">
                   {micro.items.map((item) => (
                     <li
                       key={item}
-                      className="text-[11px] px-2 py-0.5 rounded bg-[#F2F9FA] border border-[#B2D8DC] text-[#14525B]"
+                      className="text-xs px-2 py-0.5 rounded bg-[#F2F9FA] border border-[#B2D8DC] text-[#14525B]"
                     >
                       {item}
                     </li>
@@ -60,7 +60,7 @@ export function RegionalComparisonPanel() {
                 </ul>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#4A3E36] pt-2 border-t border-[#E2F2F4]">
+              <p className="text-sm leading-[1.75] text-[#4A3E36] pt-2.5 border-t border-[#E2F2F4]">
                 {micro.significance}
               </p>
             </article>
@@ -73,23 +73,23 @@ export function RegionalComparisonPanel() {
         <div className="space-y-3">
           <p className="text-xs font-semibold text-[#334E30] flex items-center gap-2">
             <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
-            <span>日本側と並べてみると</span>
+            <span>日本側との構造比較</span>
           </p>
           <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] leading-snug">
-            町人たちも自分たちに合わせて茶の湯を作り変えました
+            三都の町人層による茶の湯の主体的再編
           </h3>
-          <ul className="space-y-2 text-xs leading-relaxed text-[#2B211B]">
-            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3">
-              <strong className="text-[#334E30]">本で学べる環境：</strong>
-              名物記や作法の本が市販され、町人や女性にも知識が広がりました。
+          <ul className="space-y-2.5 text-sm leading-[1.75] text-[#2B211B]">
+            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3.5">
+              <strong className="text-[#334E30]">商業出版による知識流通：</strong>
+              名物記・茶書・女訓書が刊行され、武家以外の上層・中層町人や女性にも作法知識が開かれました。
             </li>
-            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3">
-              <strong className="text-[#334E30]">家の信用づくり：</strong>
-              豪商は道具帳をつけ、町役や家の格を保つために茶の湯を活かしました。
+            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3.5">
+              <strong className="text-[#334E30]">家産と信用の管理：</strong>
+              豪商は道具帳を編纂し、町役・暖簾の格式と信用を支える文化的資本として茶の湯を運用しました。
             </li>
-            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3">
-              <strong className="text-[#334E30]">広げ方の違い：</strong>
-              新聞と店に広がったイギリスに対し、日本では家元が間に入ってまとまりました。
+            <li className="rounded-lg bg-white border border-[#C2D6BC] p-3.5">
+              <strong className="text-[#334E30]">媒介構造の分岐：</strong>
+              新聞と小売市場に分散したイギリスに対し、日本では既存の師承系譜を核とする家元制が市場を媒介しました。
             </li>
           </ul>
         </div>

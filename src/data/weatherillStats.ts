@@ -137,7 +137,7 @@ export interface SocialGroupStat {
   category: SocialGroupCategory;
   environment: EnvironmentType;
   inventoryCount: number;
-  /** 総資産平均 (£) */
+  /** 遺産目録評価額平均（動産、土地・不動産を除く、£） */
   avgTotalWealth: number;
   /** 家財平均 (£) */
   avgHouseholdGoods: number;
@@ -169,7 +169,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     hotDrinksRate: 10,
     silverGoldRate: 43,
     highlightReversal: true,
-    commentary: '総資産平均はジェントリの約半分だが、磁器（10%）と温かい飲料器具（10%）でジェントリを上回る。',
+    commentary: '遺産目録の動産評価額平均（£162）はジェントリの約半分だが、磁器（10%）と温かい飲料器具（10%）でジェントリを上回る。',
   },
   {
     id: 'gentry',
@@ -185,7 +185,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     hotDrinksRate: 7,
     silverGoldRate: 61,
     highlightReversal: false,
-    commentary: '伝統的資産である銀・金製品（61%）は突出して高いが、新興の茶器・磁器では都市商業層を下回る。',
+    commentary: '伝統的資産である銀・金製品（61%）は突出して高いが、新興の茶器・磁器では都市商業層を下回る（※遺産目録は動産のみで土地資産は含まない）。',
   },
   {
     id: 'craft-trades',
@@ -200,7 +200,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     chinaRate: 4,
     hotDrinksRate: 4,
     silverGoldRate: 22,
-    commentary: '総資産はヨーマンより低いが、鏡・磁器・温かい飲料器具のすべてで農村ヨーマンを上回る。',
+    commentary: '動産評価額平均（£96）はヨーマンより低いが、鏡・磁器・温かい飲料器具のすべてで農村ヨーマンを上回る。',
   },
   {
     id: 'yeomen',
@@ -215,7 +215,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     chinaRate: 1,
     hotDrinksRate: 1,
     silverGoldRate: 13,
-    commentary: '流通・商業従事者とほぼ同等の資産（£165）を持ちながら、茶器所有率はわずか1%にとどまる。',
+    commentary: '流通・商業従事者とほぼ同等の動産評価額（£165、土地除く）を持ちながら、茶器所有率はわずか1%にとどまる。',
   },
   {
     id: 'husbandmen',
@@ -246,7 +246,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     hotDrinksRate: 11,
     silverGoldRate: 45,
     highlightReversal: true,
-    commentary: '顧客や取引先を迎える実践的必要から、鏡（67%）・磁器（13%）・茶器（11%）を積極的に導入。',
+    commentary: '顧客や取引先を迎える実践的必要から、鏡（67%）・磁器（13%）・茶器（11%）を積極的に導入（標本87件）。',
   },
   {
     id: 'innkeepers',
@@ -262,7 +262,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     hotDrinksRate: 17,
     silverGoldRate: 46,
     highlightReversal: true,
-    commentary: '都市個別職種のなかで最高の茶器所有率（17%）。半公的な歓待空間の担い手として早期普及。',
+    commentary: '都市個別職種のなかで最高の茶器所有率（17%）。半公的な歓待空間の担い手として早期普及（標本101件）。',
   },
   {
     id: 'tailors',
@@ -278,7 +278,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     hotDrinksRate: 13,
     silverGoldRate: 17,
     highlightReversal: true,
-    commentary: '総資産平均£56とジェントリ（£320）の5分の1以下ながら、温かい飲料器具所有率は13%と約2倍に達する。',
+    commentary: '動産評価額平均£56とジェントリ（£320）の5分の1以下ながら、温かい飲料器具所有率は13%に達する（※標本32件のため統計的振れ幅に留意）。',
   },
   {
     id: 'shoemakers',
@@ -293,7 +293,7 @@ export const SOCIAL_GROUP_STATS: SocialGroupStat[] = [
     chinaRate: 4,
     hotDrinksRate: 2,
     silverGoldRate: 16,
-    commentary: '同程度の資産規模でも職種ごとの顧客接点や社交文化の違いによって所有率に明確な差が生じる。',
+    commentary: '仕立屋と同規模の動産評価額（£63）でも、職種ごとの顧客接点や社交文化の差異により所有率に差が生じる（標本45件）。',
   },
 ];
 

@@ -43,11 +43,11 @@ export function ActSectionHeader({
             {title}
           </h2>
 
-          <p className="text-sm sm:text-[15px] leading-[1.85] text-[#4A3E36] max-w-2xl">
+          <p className="text-sm sm:text-base leading-[1.85] text-[#4A3E36] max-w-3xl">
             {lead}
           </p>
 
-          {scopeNote && <div className="max-w-2xl pt-1">{scopeNote}</div>}
+          {scopeNote && <div className="max-w-3xl pt-1">{scopeNote}</div>}
         </div>
 
         {/* 下縁の抹茶×F&M青アクセントライン */}

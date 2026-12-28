@@ -21,27 +21,27 @@ export function Act3DataSection() {
 
   const kpis = [
     {
-      label: 'ロンドン vs 農村（1725年）',
+      label: 'ロンドン vs 農村平均（1725年）',
       value: `${latestTrend.londonHotDrinks}% vs ${ruralAverageHotDrinks1725}%`,
-      sub: '茶器を持っている割合の差',
+      sub: '温かい飲料器具の遺産目録記載率',
       accent: 'text-[#1E6F7A]',
     },
     {
-      label: 'ロンドンの鏡の普及率',
+      label: 'ロンドンの鏡所有率（通期）',
       value: `${londonMirrorRateOverall}%`,
-      sub: '光や身だしなみへの高い関心',
+      sub: '採光・身だしなみ・室内可視化の浸透',
       accent: 'text-[#6E4B3A]',
     },
     {
-      label: '茶葉のお店の多さ（1736年）',
+      label: '茶葉取扱店の密度（1736年物品税）',
       value: `1 : ${exciseTeaDealers1736.londonRatioPerPerson}`,
-      sub: `ロンドン ${exciseTeaDealers1736.londonCount.toLocaleString()}軒（地方は1:${exciseTeaDealers1736.sevenRegionsRatioPerPerson.toLocaleString()}）`,
+      sub: `ロンドン ${exciseTeaDealers1736.londonCount.toLocaleString()}軒（地方7地域は 1:${exciseTeaDealers1736.sevenRegionsRatioPerPerson.toLocaleString()}）`,
       accent: 'text-[#8C624C]',
     },
     {
-      label: '国内の陶器の普及',
+      label: '国産陶器の記載率推移',
       value: `${domesticEarthenwareGrowth.rateStart}% → ${domesticEarthenwareGrowth.rateEnd}%`,
-      sub: `${domesticEarthenwareGrowth.yearStart}–${domesticEarthenwareGrowth.yearEnd}年`,
+      sub: `${domesticEarthenwareGrowth.yearStart}–${domesticEarthenwareGrowth.yearEnd}年（主標本2,902件）`,
       accent: 'text-[#4A6B46]',
     },
   ];
@@ -58,16 +58,16 @@ export function Act3DataSection() {
         badge="Act 3｜データ"
         title={
           <>
-            <span className="inline-block">実は、お金持ちの真似だけでは</span>
-            <span className="inline-block">なかった</span>
+            <span className="inline-block">遺産目録が覆す「上層模倣論」：</span>
+            <span className="inline-block">都市商業層の主体的受容</span>
           </>
         }
-        lead="イギリスの遺産目録（亡くなった時の持ち物リスト）を見ると、茶器を持っていたのは大資産家だけではありませんでした。仕事でお客さんを迎える街の人たちが、自分の必要に合わせて取り入れていた様子をデータで確認できます。"
+        lead="17世紀末〜18世紀前半イングランドの遺産目録（probate inventories）を分析すると、茶器の早期受容を牽引したのは農村の大地主層ではなく、都市で顧客・取引先を迎える商業・職人層であったことが定量的に確認できます。"
         scopeNote={
           <ScopeNote
-            ukScope="1675–1725年の遺産目録データ（全体2,902件）と、1724–1754年の地方都市の個別記録。"
-            jpScope="日本には同じ形式の全国統計がないため、街の町人たちの動きと構造で比べます。"
-            sourceCaveat="目録に載らない品や貧しい世帯の欠落もあるため、数字と個別事例をあわせて見ます。"
+            ukScope="Lorna Weatherill (1988) 遺産目録統計（1675–1725年・主標本2,902件／ロンドン367件／富裕商人300件）および Barbara Caddick (2010/2013) の地方都市個別事例（1724–1754年）。"
+            jpScope="近世日本には同一形式の全国横断統計が存在しないため、出版文化・道具帳・家元制の構造的対応として比較します。"
+            sourceCaveat="遺産目録の評価額は原則として動産（家財・在庫・債権）のみであり、土地・不動産を含まない点に留意が必要です（農村ジェントリ・ヨーマンの総資産は過小評価されます）。また貧困層や記載漏れ、個別職種の小標本（仕立屋n=32等）による振れ幅も踏まえ、1725年以降の個別事例で補完します。"
           />
         }
       />
@@ -77,13 +77,13 @@ export function Act3DataSection() {
           {kpis.map((kpi) => (
             <div
               key={kpi.label}
-              className="rounded-xl bg-white border border-[#DFD3C6] p-4 shadow-xs"
+              className="rounded-xl bg-white border border-[#DFD3C6] p-4 sm:p-5 shadow-xs"
             >
-              <p className="text-[11px] font-medium text-[#5E5148] mb-1">{kpi.label}</p>
-              <p className={`font-heading-uk text-2xl font-bold tabular-nums leading-tight ${kpi.accent}`}>
+              <p className="text-xs font-medium text-[#5E5148] mb-1">{kpi.label}</p>
+              <p className={`font-heading-uk text-2xl sm:text-[26px] font-bold tabular-nums leading-tight ${kpi.accent}`}>
                 {kpi.value}
               </p>
-              <p className="text-[11px] text-[#5E5148] mt-1">{kpi.sub}</p>
+              <p className="text-xs text-[#5E5148] mt-1.5 leading-snug">{kpi.sub}</p>
             </div>
           ))}
         </div>
@@ -97,22 +97,22 @@ export function Act3DataSection() {
         badge="Act 3 比較まとめ"
         headline={
           <>
-            <span className="inline-block">お茶を広めたのは上流階級の模倣ではなく、</span>
-            <span className="inline-block">街で働く人たちの実践でした</span>
+            <span className="inline-block">茶の普及は上流階級の単なる模倣ではなく、</span>
+            <span className="inline-block">都市の実務と信用秩序に根ざした主体的な選択だった</span>
           </>
         }
-        commonBody="「上流階級が流行らせたものを、庶民がただ真似して広がった」という説明だけでは、18世紀の普及はうまく説明できません。日英とも、商売や人づきあいで信用が求められる都市の暮らしの中で、自分たちに必要な道具や作法を選び取って広めたことが見えてきます。"
-        jpTitle="日本｜出版と道具帳で主体的に組み替えた町人たち"
-        jpBody="日本にはイギリスと同じ形の全国統計はありませんが、三都の町人が武家の作法をそのままコピーしていたわけではありません。名物記や価格表の本が市販され、豪商は道具帳をつけて資産と格式を管理し、さらに家元や七事式を通じて、町人どうしの交流に合う形へ主体的に作り変えていきました。"
-        ukTitle="イギリス｜資産額より「都市での仕事」がカギだった"
-        ukBody="遺産目録を見ると、資産が農村ジェントリ（£320）よりずっと少ない小売店主（£124・11%）、仕立屋（£56・13%）、宿屋・飲食店主（£151・17%）、流通・商業層（£162・10%）のほうが、茶器所有率でジェントリ（7%）を上回っていました。資産額がほぼ同じヨーマン（£165・1%）との差は決定的で、さらに1754年には遺産£17余りの手袋職人まで茶卓と茶箱を持っていたことがわかります。"
-        nextBridge="では、こうした茶室やティーテーブルの日常を、具体的に「どんな人たち」がどんなルールと役割で支えていたのでしょう。"
+        commonBody="「上流階級の流行が下層へそのまま滴り落ちた（上層模倣論／滴下モデル）」という図式だけでは、18世紀の受容構造は説明できません。日英とも、商取引や地域社会の信用（クレジット／暖簾）が問われる都市生活のなかで、当事者が実務と社交に適した器物・作法を主体的に選び取り再編していました。"
+        jpTitle="日本｜出版と道具帳による町人層の主体的再編"
+        jpBody="日本にはイギリスと同形式の全国統計はありませんが、三都の町人層は武家茶の湯をそのまま模倣したわけではありません。名物記や価格表の商業出版、豪商による道具帳（鴻池家348種など）の資産・格式管理、家元制と七事式を通じた同輩交際への組み替えによって、都市町人の生活世界に適した文化へ再編しました。"
+        ukTitle="イギリス｜動産規模以上に「都市の職業環境」が決定要因だった"
+        ukBody="Weatherill (1988) の遺産目録統計では、動産評価額平均が農村ジェントリ（£320、土地除く）を大きく下回る小売店主（£124・11%）、仕立屋（£56・13%、n=32）、宿屋・飲食店主（£151・17%）、流通・商業層（£162・10%）が、茶器所有率でジェントリ（7%）を上回りました。ほぼ同額の動産を持つ農村ヨーマン（£165・1%）との乖離は決定的であり、さらに1754年には遺産£17余りの手袋職人世帯にも茶卓・茶箱が浸透していました。"
+        nextBridge="では、こうした茶室やパーラーの日常的実践は、いかなる社会関係・規範・ジェンダー分業によって支えられていたのでしょうか。"
         nextSectionId="act4"
         nextSectionLabel="Act 4【人間】へ"
       />
 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5148]">
-        <span>出典：ウェザリル（1988）遺産目録統計・キャディック（2010/2013）地方事例</span>
+        <span>出典：Lorna Weatherill (1988) Tables 2.1, 2.2, 3.1, 3.3, 8.2, 8.4／Barbara Caddick (2010/2013)</span>
         <a
           href="#epilogue"
           onClick={(e) => {
@@ -121,7 +121,7 @@ export function Act3DataSection() {
           }}
           className="inline-flex items-center gap-1 text-[#6E4B3A] font-semibold hover:underline underline-offset-2"
         >
-          <span>詳しい文献リストは Epilogue へ</span>
+          <span>書誌詳細（Epilogue 史料アーカイブ）へ</span>
           <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>

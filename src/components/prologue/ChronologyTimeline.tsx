@@ -17,11 +17,11 @@ export function ChronologyTimeline({ isFlipped }: ChronologyTimelineProps) {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-7">
           <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] mb-2">
-            なぜイメージがすれ違っているのか
+            比較軸における「時代ズレ」の検証
           </h3>
-          <p className="text-xs sm:text-sm text-[#5E5148] max-w-2xl mx-auto leading-relaxed">
-            よく語られる対比は、実は「16世紀の日本」と「19世紀のイギリス」という違う時代を並べています。
-            この展示では、同じ18世紀（1700–1780s）に揃えて比べます。
+          <p className="text-sm text-[#4A3E36] max-w-2xl mx-auto leading-[1.8]">
+            通説の対比は「16世紀日本の侘び茶理念」と「19世紀ヴィクトリア朝の紅茶消費」という異時点を並置しています。
+            本展示では同時代の18世紀（1700–1780s）に時期を揃え、都市社会の実態を比較します。
           </p>
         </div>
 
@@ -46,34 +46,34 @@ export function ChronologyTimeline({ isFlipped }: ChronologyTimelineProps) {
                 markerStart="url(#arrow-m-l)"
                 markerEnd="url(#arrow-m-r)"
               />
-              <rect x="370" y="6" width="260" height="24" rx="12" fill="#FFFFFF" stroke="#8C624C" strokeWidth="1" strokeDasharray="3 3" />
+              <rect x="348" y="6" width="304" height="24" rx="12" fill="#FFFFFF" stroke="#8C624C" strokeWidth="1" strokeDasharray="3 3" />
               <text x="500" y="22" textAnchor="middle" fill="#6E4B3A" fontSize="11.5" fontWeight="600">
-                よくある比較は時代がズレています
+                通説の対比は16世紀と19世紀の異時点比較
               </text>
             </svg>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            <div className="rounded-lg border border-dashed border-[#A89B8F] bg-white p-4 flex flex-col justify-between">
+            <div className="rounded-lg border border-dashed border-[#A89B8F] bg-white p-4 sm:p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-semibold text-[#5E5148]">16世紀後半</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A]">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A]">
                     日本・理念
                   </span>
                 </div>
-                <h4 className="font-heading-jp text-base font-semibold text-[#2B211B] mb-1.5">
-                  侘び茶の理念
+                <h4 className="font-heading-jp text-base font-semibold text-[#2B211B] mb-2">
+                  侘び茶の理念形成
                 </h4>
-                <p className="text-xs leading-relaxed text-[#5E5148]">
-                  簡素さや質素さが語られた時代です。後世の「日本茶のイメージ」の出発点になりました。
+                <p className="text-sm leading-[1.75] text-[#4A3E36]">
+                  簡素さと脱道具志向が説かれた時代。後世の「精神・清貧の日本茶」像の参照点となりました。
                 </p>
               </div>
             </div>
 
             <div
               className={[
-                'rounded-lg border-2 p-4 flex flex-col justify-between transition-all duration-500',
+                'rounded-lg border-2 p-4 sm:p-5 flex flex-col justify-between transition-all duration-500',
                 isFlipped
                   ? 'border-[#6E4B3A] bg-[#FFFDF9] shadow-[0_12px_28px_rgba(110,75,58,0.14)] md:-translate-y-1'
                   : 'border-[#8C624C] bg-white shadow-xs',
@@ -82,46 +82,46 @@ export function ChronologyTimeline({ isFlipped }: ChronologyTimelineProps) {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-bold text-[#6E4B3A]">1700–1780s</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#6E4B3A] text-white font-semibold">
-                    ここで比較
+                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#6E4B3A] text-white font-semibold">
+                    本展示の比較軸
                   </span>
                 </div>
                 <h4 className="font-heading-jp text-base font-semibold text-[#2B211B] mb-2">
-                  同じ18世紀の街どうし
+                  同時代の都市社会
                 </h4>
-                <ul className="text-xs leading-relaxed text-[#2B211B] space-y-1.5">
+                <ul className="text-sm leading-[1.75] text-[#2B211B] space-y-1.5">
                   <li className="flex gap-1.5">
                     <span className="text-[#4A6B46] shrink-0">●</span>
                     <span>
-                      <strong className="text-[#334E30]">日本：</strong>出版・道具市場・家元が広がった三都の町人社会。
+                      <strong className="text-[#334E30]">日本：</strong>商業出版・道具市場・家元制が展開した三都町人社会。
                     </span>
                   </li>
                   <li className="flex gap-1.5">
                     <span className="text-[#1E6F7A] shrink-0">●</span>
                     <span>
-                      <strong className="text-[#14525B]">イギリス：</strong>マナーと信用を重視した都市の中流家庭。
+                      <strong className="text-[#14525B]">イギリス：</strong>ポライトネスと商業的信用を重んじた都市中流階層。
                     </span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            <div className="rounded-lg border border-dashed border-[#A89B8F] bg-white p-4 flex flex-col justify-between">
+            <div className="rounded-lg border border-dashed border-[#A89B8F] bg-white p-4 sm:p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-semibold text-[#5E5148]">19世紀〜20世紀初頭</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A]">
-                    近代のイメージ
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F5F0E8] text-[#6E4B3A]">
+                    近代の再定義
                   </span>
                 </div>
-                <h4 className="font-heading-uk text-lg font-semibold text-[#2B211B] mb-1.5">
+                <h4 className="font-heading-uk text-lg font-semibold text-[#2B211B] mb-2">
                   ヴィクトリア朝・近代茶道
                 </h4>
-                <p className="text-xs leading-relaxed text-[#5E5148]">
-                  {ukShiftVictorian ? `${ukShiftVictorian.title}` : 'アフタヌーンティーの普及'}
-                  や
-                  {jpShift1906 ? `『茶の本』（1906年）` : '『茶の本』'}
-                  で今のイメージが定着しました。
+                <p className="text-sm leading-[1.75] text-[#4A3E36]">
+                  {ukShiftVictorian ? `${ukShiftVictorian.title}` : 'アフタヌーンティーの定型化'}
+                  および
+                  {jpShift1906 ? `岡倉覚三『茶の本』（1906年）` : '『茶の本』'}
+                  を経て、現代に通じる対比像が固定化しました。
                 </p>
               </div>
             </div>

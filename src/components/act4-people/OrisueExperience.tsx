@@ -25,13 +25,13 @@ export function OrisueExperience() {
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[#334E30] flex items-center gap-2">
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
-          <span>ミニ体験｜七事式「花月」</span>
+          <span>構造体験｜七事式「花月」</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
-          折据（おりすえ）で札を引いてみよう
+          折据（おりすえ）による無作為な役割交替
         </h3>
-        <p className="text-xs leading-relaxed text-[#5E5148]">
-          くじ引きで毎回「お茶を点てる人」と「飲む人」を交代しました。身分の上下を離れて楽しむ工夫です。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          花月札の抽選によって亭主と客の役割を毎席入れ替えることで、身分序列から一時的に離れた水平な同輩交際が制度化されました（池上英子 2005 参照）。
         </p>
       </div>
 
@@ -86,18 +86,18 @@ export function OrisueExperience() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -6 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-lg bg-[#F4F8F2] border border-[#C2D6BC] p-3.5 space-y-1"
+                className="rounded-lg bg-[#F4F8F2] border border-[#C2D6BC] p-3.5 space-y-1.5"
               >
                 <p className="text-sm font-semibold text-[#2B211B]">
                   {currentRole.fuda} — <span className="text-[#334E30]">{currentRole.role}</span>
                 </p>
-                <p className="text-xs leading-relaxed text-[#4A3E36]">{currentRole.note}</p>
+                <p className="text-sm leading-[1.75] text-[#4A3E36]">{currentRole.note}</p>
               </motion.div>
             </AnimatePresence>
 
             {drawCount > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5E5148]">
-                <span>引いた履歴（{drawCount}回）：</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5E5148]">
+                <span>抽選履歴（{drawCount}回）：</span>
                 {history.map((label, idx) => (
                   <span key={`${label}-${idx}`} className="px-2 py-0.5 rounded-full bg-[#FAF8F5] border border-[#DFD3C6] text-[#2B211B]">
                     {label}

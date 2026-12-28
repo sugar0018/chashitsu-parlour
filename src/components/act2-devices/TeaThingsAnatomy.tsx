@@ -16,13 +16,13 @@ export function TeaThingsAnatomy() {
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[#14525B] flex items-center gap-2">
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
-          <span>イギリス｜道具のしくみ</span>
+          <span>イギリス｜茶器の機能連関</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
-          ティーセットの機能解剖（4つのピン）
+          ティー・シングズ（Tea Things）の機能解剖
         </h3>
-        <p className="text-xs leading-relaxed text-[#5E5148]">
-          番号を押して、それぞれの道具に込められた実用的な工夫を見てみましょう。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          各番号を選択すると、磁器・銀器・家具・施錠茶箱が織りなす物理的合理性と管理規範の解説が表示されます。
         </p>
       </div>
 
@@ -240,16 +240,16 @@ export function TeaThingsAnatomy() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#B2D8DC] p-4 space-y-1.5 shadow-xs"
+          className="rounded-lg bg-white border border-[#B2D8DC] p-4 sm:p-5 space-y-2 shadow-xs"
         >
-          <p className="text-[11px] font-semibold text-[#6E4B3A]">{activeSpot.subtitle}</p>
+          <p className="text-xs font-semibold text-[#6E4B3A]">{activeSpot.subtitle}</p>
           <h4 className="font-heading-jp text-base font-semibold text-[#2B211B]">
             {activeSpot.label}
           </h4>
-          <p className="text-xs leading-[1.75] text-[#4A3E36]">{activeSpot.explanation}</p>
+          <p className="text-sm leading-[1.8] text-[#4A3E36]">{activeSpot.explanation}</p>
           {activeSpot.historicalNote && (
-            <p className="text-[11px] leading-relaxed text-[#5E5148] bg-[#F5F0E8] border border-[#DFD3C6] rounded-md px-3 py-2 mt-2">
-              <strong className="text-[#6E4B3A]">メモ：</strong>
+            <p className="text-xs leading-[1.75] text-[#4A3E36] bg-[#F5F0E8] border border-[#DFD3C6] rounded-md px-3.5 py-2.5 mt-2">
+              <strong className="text-[#6E4B3A]">歴史的補足：</strong>
               {activeSpot.historicalNote}
             </p>
           )}

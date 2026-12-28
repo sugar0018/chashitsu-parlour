@@ -56,20 +56,21 @@ export function MachiyaBoundarySvg() {
   const currentStep = BOUNDARY_STEPS.find((s) => s.step === step) ?? BOUNDARY_STEPS[0];
   const soujikiQuote = PRIMARY_QUOTES.find((q) => q.id === 'soujiki-roji');
   const rojiSource = ARCHIVE_SOURCES.find((s) => s.id === 'jp-fushinan-roji');
+  const benmoshoSource = ARCHIVE_SOURCES.find((s) => s.id === 'jp-chado-benmosho');
 
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
         <p className="text-xs font-semibold text-[#334E30] flex items-center gap-2">
           <span className="h-px w-5 bg-[#4A6B46]" aria-hidden="true" />
-          <span>日本｜町屋と茶室</span>
+          <span>日本｜町屋敷と段階的境界</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          <span className="inline-block">賑わいから静けさへ、</span>
-          <span className="inline-block">段階的に入る工夫</span>
+          <span className="inline-block">喧騒から静寂へ：</span>
+          <span className="inline-block">段階的遮断と複合空間</span>
         </h3>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
-          ステップを押して、表通りから茶室へ入るまでの変化を見てみましょう。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          表通りから露地・中潜り・にじり口を経て小間へ至る空間の切り替わりを段階別に確認できます。
         </p>
       </div>
 
@@ -473,14 +474,14 @@ export function MachiyaBoundarySvg() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#C2D6BC] p-4 space-y-1.5"
+          className="rounded-lg bg-white border border-[#C2D6BC] p-4 sm:p-5 space-y-2"
         >
-          <p className="text-xs font-semibold text-[#334E30]">{currentStep.caption}</p>
-          <p className="text-xs leading-[1.75] text-[#4A3E36]">{currentStep.detail}</p>
+          <p className="text-xs sm:text-sm font-semibold text-[#334E30]">{currentStep.caption}</p>
+          <p className="text-sm leading-[1.8] text-[#4A3E36]">{currentStep.detail}</p>
           {showComplex && (
-            <p className="text-xs leading-[1.75] text-[#6E4B3A] pt-2 border-t border-[#ECE4DA]">
-              <strong>ポイント：</strong>
-              町屋の茶室は一人こもる小屋ではなく、奥に書院や広間（七事式用）が並ぶ「都市の社交スペース」でした。
+            <p className="text-sm leading-[1.8] text-[#6E4B3A] pt-2.5 border-t border-[#ECE4DA]">
+              <strong>複合空間としての茶室：</strong>
+              三都の町屋茶室は世俗を絶つ隠遁の小屋ではなく、奥に書院（残月亭・三井家15畳書院モデル等）や広間（七事式用）を連ねた都市社交の複合空間でした（熊倉・木塚・日向・山田 2014 参照）。
             </p>
           )}
         </motion.div>
@@ -495,6 +496,16 @@ export function MachiyaBoundarySvg() {
           title={rojiSource.title}
           subtitle={rojiSource.publicationInfo}
           url={rojiSource.url}
+        />
+      )}
+      {benmoshoSource?.url && (
+        <ExternalSourceCard
+          theme="jp"
+          licenseLabel="PD / 京大デジタルアーカイブ"
+          repositoryOrId={benmoshoSource.repositoryOrId}
+          title={benmoshoSource.title}
+          subtitle={benmoshoSource.publicationInfo}
+          url={benmoshoSource.url}
         />
       )}
     </div>

@@ -31,7 +31,7 @@ const LABEL_OFFSETS: Record<
   string,
   { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }
 > = {
-  gentry: { dx: 0, dy: -22, anchor: 'middle' },
+  gentry: { dx: -16, dy: -16, anchor: 'end' },
   'dealing-trades': { dx: 18, dy: 4, anchor: 'start' },
   shopkeepers: { dx: -14, dy: -16, anchor: 'end' },
   innkeepers: { dx: 16, dy: -12, anchor: 'start' },
@@ -46,15 +46,15 @@ const COMPACT_LABEL_OFFSETS: Record<
   string,
   { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }
 > = {
-  gentry: { dx: 0, dy: -18, anchor: 'middle' },
-  'dealing-trades': { dx: 16, dy: 4, anchor: 'start' },
-  shopkeepers: { dx: 0, dy: -14, anchor: 'middle' },
+  gentry: { dx: -14, dy: -14, anchor: 'end' },
+  'dealing-trades': { dx: 18, dy: 5, anchor: 'start' },
+  shopkeepers: { dx: 2, dy: -20, anchor: 'middle' },
   innkeepers: { dx: 14, dy: -10, anchor: 'start' },
   tailors: { dx: 0, dy: -14, anchor: 'middle' },
   'craft-trades': { dx: 0, dy: -18, anchor: 'middle' },
   yeomen: { dx: 0, dy: -25, anchor: 'middle' },
-  husbandmen: { dx: -2, dy: -16, anchor: 'start' },
-  shoemakers: { dx: 10, dy: 14, anchor: 'start' },
+  husbandmen: { dx: 0, dy: -15, anchor: 'middle' },
+  shoemakers: { dx: 12, dy: 3, anchor: 'start' },
 };
 
 function calcBubbleRadius(inventoryCount: number): number {
@@ -217,14 +217,14 @@ function BubbleTooltip({ active, payload }: BubbleTooltipProps) {
         </span>
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-1 mb-2 text-[11px]">
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-1 mb-2 text-xs">
         <div className="flex justify-between gap-1">
-          <dt className="text-[#5E5148]">資産平均</dt>
+          <dt className="text-[#5E5148]">動産評価額</dt>
           <dd className="font-semibold tabular-nums">£{item.avgTotalWealth}</dd>
         </div>
         <div className="flex justify-between gap-1">
           <dt className="text-[#5E5148]">目録件数</dt>
-          <dd className="font-semibold tabular-nums">{item.inventoryCount}件</dd>
+          <dd className="font-semibold tabular-nums">n={item.inventoryCount}</dd>
         </div>
         <div className="flex justify-between gap-1">
           <dt className="text-[#6E4B3A] font-medium">茶器所有率</dt>
@@ -238,7 +238,7 @@ function BubbleTooltip({ active, payload }: BubbleTooltipProps) {
         </div>
       </dl>
 
-      <p className="text-[11px] leading-relaxed text-[#4A3E36] bg-[#FAF8F5] rounded px-2.5 py-2 border border-[#EFE8DF]">
+      <p className="text-xs leading-relaxed text-[#4A3E36] bg-[#FAF8F5] rounded px-2.5 py-2 border border-[#EFE8DF]">
         {item.commentary}
       </p>
     </div>
@@ -286,10 +286,10 @@ export function ReversalBubbleChart() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
-              2. 資産の額と茶器の所有率（逆転をチェック）
+              2. 遺産目録評価額（動産平均）× 茶器所有率：上層模倣論の検証
             </h3>
-            <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">
-              右にあるほど資産が多く、上にあるほど茶器をよく持っています。丸にカーソルを合わせると解説が見られます。
+            <p className="text-sm text-[#4A3E36] mt-1">
+              横軸は遺産目録の動産評価額平均（土地・不動産を除く）、縦軸は温かい飲料器具の所有率、円の面積は標本数（n）を示します。
             </p>
           </div>
 
@@ -324,7 +324,7 @@ export function ReversalBubbleChart() {
               [
                 { id: 'all', label: `すべて（${SOCIAL_GROUP_STATS.length}群）` },
                 { id: 'consumption_tier', label: `階層別（${consumptionCount}群）` },
-                { id: 'urban_occupation', label: `都市の職種（${occupationCount}群）` },
+                { id: 'urban_occupation', label: `都市個別職種（${occupationCount}群）` },
               ] as const
             ).map((opt) => {
               const active = categoryFilter === opt.id;
@@ -347,13 +347,13 @@ export function ReversalBubbleChart() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5E5148]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#5E5148]">
             <span className="inline-flex items-center gap-1.5">
               <span
                 className="w-2.5 h-2.5 rounded-full inline-block"
                 style={{ backgroundColor: highlightReversal ? '#6E4B3A' : '#1E6F7A' }}
               />
-              {highlightReversal ? '逆転した都市層' : '都市'}
+              {highlightReversal ? 'ジェントリを上回る都市層' : '都市'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full inline-block bg-[#4A6B46]" />
@@ -370,7 +370,7 @@ export function ReversalBubbleChart() {
       <div className="px-2 sm:px-6 pt-4 pb-3">
         <div ref={chartWrapRef} className="w-full h-[360px] sm:h-[420px]">
           <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 38, right: isCompact ? 18 : 34, bottom: 36, left: 10 }}>
+            <ScatterChart margin={{ top: 38, right: isCompact ? 18 : 34, bottom: 38, left: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#EAE2D8" />
 
               {highlightReversal && gentry && (
@@ -391,16 +391,16 @@ export function ReversalBubbleChart() {
               <XAxis
                 type="number"
                 dataKey="avgTotalWealth"
-                name="総資産平均"
+                name="遺産目録評価額（動産平均）"
                 domain={[0, 360]}
                 ticks={[0, 80, 160, 240, 320]}
                 tick={{ fill: '#4A3E36', fontSize: 12 }}
                 stroke="#B5A495"
                 tickFormatter={(v: number) => `£${v}`}
                 label={{
-                  value: '総資産平均（£）',
+                  value: isCompact ? '動産評価額平均（£・土地除く）' : '遺産目録評価額平均（動産・£／土地不動産を除く）',
                   position: 'insideBottom',
-                  offset: -18,
+                  offset: -20,
                   fill: '#2B211B',
                   fontSize: 12,
                   fontWeight: 600,
@@ -449,7 +449,7 @@ export function ReversalBubbleChart() {
                     strokeWidth={1.5}
                     strokeDasharray="6 4"
                     label={{
-                      value: isCompact ? `£${gentry.avgTotalWealth}` : `ジェントリ資産 £${gentry.avgTotalWealth}`,
+                      value: isCompact ? `£${gentry.avgTotalWealth}` : `ジェントリ動産平均 £${gentry.avgTotalWealth}`,
                       position: 'top',
                       fill: '#14525B',
                       fontSize: 11,
@@ -489,8 +489,8 @@ export function ReversalBubbleChart() {
       <div className="px-5 sm:px-7 pb-5 pt-3 border-t border-[#EFE8DF] bg-[#FAF8F5] space-y-3">
         {highlightReversal && gentry && (
           <div className="rounded-lg bg-white border border-[#8C624C]/55 p-4">
-            <p className="text-xs font-bold text-[#6E4B3A] mb-2">
-              農村の{gentry.labelJa}（£{gentry.avgTotalWealth}・{gentry.hotDrinksRate}%）より資産は少ないのに、茶器をよく持っていた街の人たち
+            <p className="text-xs sm:text-sm font-bold text-[#6E4B3A] mb-2.5">
+              農村ジェントリ（動産平均£{gentry.avgTotalWealth}・茶器{gentry.hotDrinksRate}%・n={gentry.inventoryCount}）を茶器所有率で上回る都市層
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               {reversalGroups.map((group) => (
@@ -498,11 +498,11 @@ export function ReversalBubbleChart() {
                   key={group.id}
                   type="button"
                   onClick={() => setSelectedId(group.id)}
-                  className="text-left rounded-md border border-[#DFD3C6] bg-[#FAF8F5] hover:bg-[#F5F0E8] p-2.5 transition-colors"
+                  className="text-left rounded-md border border-[#DFD3C6] bg-[#FAF8F5] hover:bg-[#F5F0E8] p-3 transition-colors"
                 >
                   <p className="text-xs font-semibold text-[#2B211B]">{group.labelJa}</p>
-                  <p className="text-[11px] text-[#6E4B3A] font-bold mt-0.5 tabular-nums">
-                    £{group.avgTotalWealth} ／ 茶器 {group.hotDrinksRate}%
+                  <p className="text-xs text-[#6E4B3A] font-bold mt-0.5 tabular-nums">
+                    £{group.avgTotalWealth} ／ 茶器 {group.hotDrinksRate}%（n={group.inventoryCount}）
                   </p>
                 </button>
               ))}
@@ -513,23 +513,28 @@ export function ReversalBubbleChart() {
         {selectedStat ? (
           <div className="rounded-lg bg-white border border-[#1E6F7A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <p className="text-xs font-bold text-[#14525B]">
-                {selectedStat.labelJa}（{ENV_LABELS[selectedStat.environment]}・目録{selectedStat.inventoryCount}件）
+              <p className="text-sm font-bold text-[#14525B]">
+                {selectedStat.labelJa}（{ENV_LABELS[selectedStat.environment]}・標本 n={selectedStat.inventoryCount}）
               </p>
-              <p className="text-xs leading-relaxed text-[#4A3E36]">{selectedStat.commentary}</p>
+              <p className="text-sm leading-[1.75] text-[#4A3E36]">{selectedStat.commentary}</p>
             </div>
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              className="shrink-0 px-3 py-1.5 rounded-full text-[11px] border border-[#DFD3C6] text-[#5E5148] hover:bg-[#F5F0E8] self-start sm:self-center"
+              className="shrink-0 px-3.5 py-1.5 rounded-full text-xs border border-[#DFD3C6] text-[#5E5148] hover:bg-[#F5F0E8] self-start sm:self-center"
             >
               閉じる
             </button>
           </div>
         ) : (
-          <p className="text-[11px] text-[#5E5148]">
-            ※ 資産がほぼ同じ「流通・商業（£162・茶器10%）」と「ヨーマン（£165・茶器1%）」の差から、街での仕事や環境が大きく影響していたことがわかります。
-          </p>
+          <div className="space-y-1 text-xs leading-[1.7] text-[#4A3E36]">
+            <p>
+              ※ 動産評価額がほぼ同等の「流通・商業従事者（£162・茶器10%・n=452）」と「農村ヨーマン（£165・茶器1%・n=952）」の乖離が、都市的職業環境の影響を明瞭に示しています。
+            </p>
+            <p className="text-[#5E5148]">
+              ※ 統計上の留意：イングランドの遺産目録は原則として動産（家財・在庫・債権）のみを計上し土地資産を含まないため、農村地主層の総資産は低めに見えます。また都市個別職種は標本数が小さい群（仕立屋 n=32、靴職人 n=45）を含む点にも留意が必要です（Weatherill 1988, Tables 8.2, 8.4）。
+            </p>
+          </div>
         )}
       </div>
     </div>

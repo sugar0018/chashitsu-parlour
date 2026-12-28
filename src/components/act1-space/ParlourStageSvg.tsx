@@ -24,14 +24,14 @@ export function ParlourStageSvg() {
       <div className="space-y-1.5">
         <p className="text-xs font-semibold text-[#14525B] flex items-center gap-2">
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
-          <span>イギリス｜都市のパーラー</span>
+          <span>イギリス｜都市住宅とパーラー</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          <span className="inline-block">テーブルひとつで、</span>
-          <span className="inline-block">居間がおもてなしの舞台に</span>
+          <span className="inline-block">可動家具による転換：</span>
+          <span className="inline-block">居間から来客の表舞台へ</span>
         </h3>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
-          3〜6部屋のふつうの家では専用の茶室を作らず、来客時だけテーブルを中央へ出して使いました。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          3〜6室規模の中流住宅では専用の喫茶室を持たず、来客時に可動式ティーテーブルを中央へ引き出して空間の軸を切り替えました。
         </p>
       </div>
 
@@ -239,7 +239,7 @@ export function ParlourStageSvg() {
           {/* 可動式ティーテーブル（マホガニー＋立ち上がり縁＋茶盆＋銀ケトル＋磁器茶碗） */}
           <motion.g
             initial={false}
-            animate={{ x: isFrontStage ? 320 : 148, y: isFrontStage ? 148 : 220 }}
+            animate={{ x: isFrontStage ? 320 : 178, y: isFrontStage ? 148 : 200 }}
             transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* 立ち上がり縁のあるマホガニー天板 */}
@@ -266,21 +266,21 @@ export function ParlourStageSvg() {
           {/* 鍵穴金具付き茶箱 */}
           <motion.g
             initial={false}
-            animate={{ x: isFrontStage ? 386 : 106, y: isFrontStage ? 194 : 222 }}
+            animate={{ x: isFrontStage ? 426 : 100, y: isFrontStage ? 210 : 210 }}
             transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
           >
             <rect x="-13" y="-9" width="26" height="18" rx="2" fill="#6E4B3A" stroke="#2B211B" strokeWidth="1.3" />
             <rect x="-3" y="-2" width="6" height="6" rx="1" fill="#E8C988" />
             <circle cx="0" cy="0.5" r="1.2" fill="#2B211B" />
-            <text x="0" y="20" textAnchor="middle" fill="#6E4B3A" fontSize="8" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="2.5">
+            <text x="0" y="21" textAnchor="middle" fill="#6E4B3A" fontSize="8.5" fontWeight="700" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="2.8">
               鍵付茶箱
             </text>
           </motion.g>
 
           <text x="320" y="300" textAnchor="middle" fill="#5E5148" fontSize="9.5">
             {isFrontStage
-              ? '窓の光と鏡の反射で、テーブル上の白磁と銀器を明るく見せていました'
-              : 'ふだんはテーブルを壁際にしまい、暖炉まわりでくつろいでいました'}
+              ? '窓の光と鏡の反射により、茶卓上の白磁と銀器を明るく可視化した'
+              : '日常時はテーブルを壁際へ退避させ、暖炉を軸とする居間として利用した'}
           </text>
         </svg>
       </div>
@@ -292,31 +292,34 @@ export function ParlourStageSvg() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#B2D8DC] p-4 space-y-2.5"
+          className="rounded-lg bg-white border border-[#B2D8DC] p-4 sm:p-5 space-y-2.5"
         >
-          <p className="text-xs font-semibold text-[#14525B] flex items-center gap-1.5">
+          <p className="text-xs sm:text-sm font-semibold text-[#14525B] flex items-center gap-1.5">
             <ArrowRightLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
-              {isFrontStage ? '来客時：ティータイムの表舞台' : '日常時：暖炉が中心の居間'}
+              {isFrontStage ? '来客時：ティータイムの表舞台（Front Stage）' : '日常時：暖炉を軸とする多目的居間'}
             </span>
           </p>
-          <p className="text-xs leading-[1.75] text-[#4A3E36]">
+          <p className="text-sm leading-[1.8] text-[#4A3E36]">
             {isFrontStage
-              ? '軽いテーブルを窓際に引き出し、茶器一式を並べるだけで部屋が早変わり。大きな窓と鏡の光が、清潔さや品格を相手に伝えていました。'
-              : 'ふだんは家族の生活空間なので、動かせる家具と鏡の組み合わせで、必要に応じて接客スペースに切り替えていました。'}
+              ? '軽量なテーブルを窓際・中央へ引き出し、茶器一式を並べることで空間の中心軸が暖炉から茶卓へと切り替わります。大型窓と鏡の反射光が清潔感と一家の品格を視覚化しました。'
+              : '3〜6室規模の中流住宅では専用の喫茶室を設けにくいため、可動式家具と壁面鏡の組み合わせによって同一の部屋を柔軟に接客空間へ転換していました。'}
           </p>
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E2F2F4] text-[11px]">
-            <div className="rounded bg-[#F2F9FA] px-2.5 py-1.5">
-              <span className="block text-[#5E5148]">ロンドンの鏡所有率</span>
+          <div className="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-[#E2F2F4] text-xs">
+            <div className="rounded bg-[#F2F9FA] px-3 py-2">
+              <span className="block text-[#5E5148]">ロンドンの鏡所有率（通期）</span>
               <span className="font-bold text-[#14525B] tabular-nums">{londonMirrorOverall}%</span>
             </div>
-            <div className="rounded bg-[#F2F9FA] px-2.5 py-1.5">
+            <div className="rounded bg-[#F2F9FA] px-3 py-2">
               <span className="block text-[#5E5148]">富裕商人の鏡所有率（1725年）</span>
               <span className="font-bold text-[#1E6F7A] tabular-nums">
                 {latestTrend.wealthyMerchantMirror}%
               </span>
             </div>
           </div>
+          <p className="text-xs text-[#6E4B3A]">
+            典拠：Lorna Weatherill (1988) Tables 2.2, 3.3／Matthew Craske (2016/2022)
+          </p>
         </motion.div>
       </AnimatePresence>
     </div>

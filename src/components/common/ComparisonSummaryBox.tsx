@@ -40,10 +40,10 @@ export function ComparisonSummaryBox({
           aria-hidden="true"
         />
 
-        <div className="p-5 sm:p-7 space-y-5">
+        <div className="p-5 sm:p-8 space-y-5">
           {/* 見出し */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F5F0E8] border border-[#DFD3C6] text-[#6E4B3A] text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#F5F0E8] border border-[#DFD3C6] text-[#6E4B3A] text-xs font-semibold">
               <Scale className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{badge}</span>
             </span>
@@ -53,35 +53,35 @@ export function ComparisonSummaryBox({
           </div>
 
           {/* 上段：共通する土台（茶色アクセント） */}
-          <div className="rounded-xl bg-[#FAF8F5] border border-[#DFD3C6] border-l-4 border-l-[#6E4B3A] p-4 space-y-1">
-            <p className="text-xs font-bold text-[#6E4B3A]">{commonTitle}</p>
-            <p className="text-xs sm:text-[13px] leading-[1.85] text-[#2B211B]">{commonBody}</p>
+          <div className="rounded-xl bg-[#FAF8F5] border border-[#DFD3C6] border-l-4 border-l-[#6E4B3A] p-4 sm:p-5 space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-[#6E4B3A]">{commonTitle}</p>
+            <p className="text-sm leading-[1.85] text-[#2B211B]">{commonBody}</p>
           </div>
 
           {/* 中段：日英それぞれの特徴 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl bg-[#F4F8F2] border border-[#C2D6BC] p-4 sm:p-5 space-y-1.5">
-              <p className="text-xs font-bold text-[#334E30] flex items-center gap-1.5">
+              <p className="text-xs sm:text-sm font-bold text-[#334E30] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#4A6B46] shrink-0" aria-hidden="true" />
                 <span>{jpTitle}</span>
               </p>
-              <p className="text-xs sm:text-[13px] leading-[1.85] text-[#2B211B]">{jpBody}</p>
+              <p className="text-sm leading-[1.85] text-[#2B211B]">{jpBody}</p>
             </div>
 
             <div className="rounded-xl bg-[#F2F9FA] border border-[#B2D8DC] p-4 sm:p-5 space-y-1.5">
-              <p className="text-xs font-bold text-[#14525B] flex items-center gap-1.5">
+              <p className="text-xs sm:text-sm font-bold text-[#14525B] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#1E6F7A] shrink-0" aria-hidden="true" />
                 <span>{ukTitle}</span>
               </p>
-              <p className="text-xs sm:text-[13px] leading-[1.85] text-[#2B211B]">{ukBody}</p>
+              <p className="text-sm leading-[1.85] text-[#2B211B]">{ukBody}</p>
             </div>
           </div>
 
           {/* 下段：次のセクションへの橋渡し */}
           {nextBridge && (
-            <div className="pt-3.5 border-t border-[#EFE8DF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-[13px] text-[#5E5148]">
+            <div className="pt-4 border-t border-[#EFE8DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-[#4A3E36]">
               <p className="leading-relaxed">
-                <strong className="text-[#6E4B3A] mr-1.5">次の問いへ：</strong>
+                <strong className="text-[#6E4B3A] mr-1.5">次の論点へ：</strong>
                 {nextBridge}
               </p>
               {nextSectionId && nextSectionLabel && (
@@ -93,7 +93,7 @@ export function ComparisonSummaryBox({
                       .getElementById(nextSectionId)
                       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#6E4B3A] text-white hover:bg-[#593B2D] text-xs font-medium transition-colors self-start sm:self-auto"
+                  className="shrink-0 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#6E4B3A] text-white hover:bg-[#593B2D] text-xs font-medium transition-colors self-start sm:self-auto"
                 >
                   <span>{nextSectionLabel}</span>
                   <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />

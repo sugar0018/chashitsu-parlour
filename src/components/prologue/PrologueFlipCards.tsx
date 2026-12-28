@@ -93,9 +93,9 @@ function PerspectiveFlipCard({
             </div>
 
             <div className="pt-3 mt-4 border-t border-[#ECE4DA] flex items-center justify-between text-xs text-[#5E5148]">
-              <span>よく聞くイメージ</span>
+              <span>近代以降に定着した通念</span>
               <span className={`font-semibold underline underline-offset-4 ${accentText}`}>
-                めくってみる
+                18世紀の実態へ反転
               </span>
             </div>
           </div>
@@ -120,7 +120,7 @@ function PerspectiveFlipCard({
                 {backTitle}
               </h3>
 
-              <p className="text-sm leading-[1.8] text-[#2B211B]">{backBody}</p>
+              <p className="text-sm leading-[1.85] text-[#2B211B]">{backBody}</p>
             </div>
 
             <div
@@ -130,8 +130,8 @@ function PerspectiveFlipCard({
                   : 'border-[#1E6F7A]/25 text-[#14525B]'
               }`}
             >
-              <span>マナーと信頼の社交の場</span>
-              <span className="underline underline-offset-4">表に戻す</span>
+              <span>礼節と信用を媒介する都市社交</span>
+              <span className="underline underline-offset-4">通念へ戻す</span>
             </div>
           </div>
         </div>
@@ -145,10 +145,10 @@ export function PrologueFlipCards({ isFlipped, onToggleFlip }: PrologueFlipCards
     <div className="w-full">
       {/* 反転アクションバー */}
       <div className="bg-[#F5F0E8] border-b border-[#DFD3C6] px-4 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
-        <p className="text-xs sm:text-sm text-[#4A3E36] text-center sm:text-left">
+        <p className="text-sm text-[#4A3E36] text-center sm:text-left">
           {isFlipped
-            ? '18世紀の街の実態が表示されています。実は両方とも「人づきあいの場」でした。'
-            : 'ボタンを押して、よく聞くイメージをめくってみましょう。'}
+            ? '18世紀の都市的実態を表示中――日英とも市場経済と礼節規範が交差する社交の場でした。'
+            : 'カードを反転させ、通念の背後にある18世紀の都市的実態を比較します。'}
         </p>
 
         <button
@@ -165,7 +165,7 @@ export function PrologueFlipCards({ isFlipped, onToggleFlip }: PrologueFlipCards
           {isFlipped ? (
             <>
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              <span>もとのイメージに戻す</span>
+              <span>通念の表示へ戻す</span>
             </>
           ) : (
             <>

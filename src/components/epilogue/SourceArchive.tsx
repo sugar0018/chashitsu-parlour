@@ -100,8 +100,8 @@ export function SourceArchive() {
             <h3 className="font-heading-jp jp-heading-wrap text-2xl sm:text-3xl font-semibold text-[#2B211B]">
               史料・参考文献リスト
             </h3>
-            <p className="text-xs sm:text-sm text-[#5E5148]">
-              この展示で参考にした史料や本を、地域・種類・キーワードで探せます。
+            <p className="text-sm text-[#5E5148]">
+              本展示で参照した一次史料および二次文献を、地域・資料種別・主題タグ・キーワードで検索できます。
             </p>
           </div>
           <div className="flex items-center gap-2.5 shrink-0">
@@ -241,10 +241,10 @@ export function SourceArchive() {
               return (
                 <article
                   key={src.id}
-                  className="rounded-xl bg-white border border-[#DFD3C6] p-4 shadow-xs flex flex-col justify-between gap-2.5"
+                  className="rounded-xl bg-white border border-[#DFD3C6] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-2.5"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                       <span className={`px-2 py-0.5 rounded-full ${regionBadge}`}>
                         {REGION_LABEL[src.region]}
                       </span>
@@ -257,7 +257,7 @@ export function SourceArchive() {
                       <span className="ml-auto text-[#5E5148] font-medium">{src.year}</span>
                     </div>
 
-                    <h4 className="font-heading-jp text-sm sm:text-[15px] font-semibold text-[#2B211B] leading-snug">
+                    <h4 className="font-heading-jp text-base font-semibold text-[#2B211B] leading-snug">
                       {src.url ? (
                         <a
                           href={src.url}
@@ -266,25 +266,25 @@ export function SourceArchive() {
                           className="inline-flex items-start gap-1.5 hover:text-[#1E6F7A] hover:underline underline-offset-2"
                         >
                           <span>{src.title}</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1E6F7A]" aria-hidden="true" />
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-1 text-[#1E6F7A]" aria-hidden="true" />
                         </a>
                       ) : (
                         src.title
                       )}
                     </h4>
 
-                    <p className="text-xs text-[#4A3E36] font-medium">{src.author}</p>
-                    <p className="text-[11px] leading-relaxed text-[#5E5148]">{src.publicationInfo}</p>
+                    <p className="text-sm text-[#4A3E36] font-medium">{src.author}</p>
+                    <p className="text-xs leading-relaxed text-[#5E5148]">{src.publicationInfo}</p>
                     {src.repositoryOrId && (
-                      <p className="text-[10px] text-[#6E4B3A] bg-[#F5F0E8] rounded px-2 py-0.5 inline-block">
+                      <p className="text-[11px] text-[#6E4B3A] bg-[#F5F0E8] rounded px-2 py-0.5 inline-block">
                         {src.repositoryOrId}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1 pt-2 border-t border-[#F0EAE2]">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F0EAE2]">
                     {src.tags.map((t) => (
-                      <span key={t} className="px-1.5 py-0.5 rounded text-[10px] bg-[#FAF8F5] text-[#5E5148]">
+                      <span key={t} className="px-2 py-0.5 rounded text-[11px] bg-[#FAF8F5] text-[#5E5148]">
                         #{TAG_LABEL[t]}
                       </span>
                     ))}

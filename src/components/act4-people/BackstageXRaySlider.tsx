@@ -15,14 +15,14 @@ export function BackstageXRaySlider() {
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[#14525B] flex items-center gap-2">
           <span className="h-px w-5 bg-[#1E6F7A]" aria-hidden="true" />
-          <span>イギリス｜表舞台の裏側</span>
+          <span>イギリス｜表舞台と舞台裏</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B] flex items-center gap-2">
           <ScanEye className="w-4 h-4 text-[#1E6F7A]" aria-hidden="true" />
-          <span>X-Rayスライダー：見えない家事労働</span>
+          <span>X-Rayスライダー：不可視化された家事労働</span>
         </h3>
-        <p className="text-xs leading-relaxed text-[#5E5148]">
-          華やかなティータイムと女主人の「白く滑らかな手」の裏には、1〜2人の女性使用人の仕事がありました。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          優雅なティータイムと女主人の「白く滑らかな手」の背後には、1〜2名の女性使用人による清掃・熱湯運搬・磁器洗浄の労働が存在しました（Vickery 1993／Caddick 2010 参照）。
         </p>
       </div>
 

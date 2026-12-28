@@ -45,7 +45,7 @@ export function ExternalSourceCard({
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={[
-                'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold',
+                'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold',
                 isJp
                   ? 'bg-[#E6F0E3] text-[#334E30] border border-[#C2D6BC]'
                   : 'bg-[#E2F2F4] text-[#14525B] border border-[#B2D8DC]',
@@ -54,13 +54,13 @@ export function ExternalSourceCard({
               {licenseLabel}
             </span>
             {repositoryOrId && (
-              <span className="text-[10px] text-[#5E5148] truncate">{repositoryOrId}</span>
+              <span className="text-[11px] text-[#5E5148] truncate">{repositoryOrId}</span>
             )}
           </div>
-          <p className="text-xs font-semibold leading-snug text-[#2B211B] group-hover:underline underline-offset-2">
+          <p className="text-sm font-semibold leading-snug text-[#2B211B] group-hover:underline underline-offset-2">
             {title}
           </p>
-          <p className="text-[11px] leading-snug text-[#5E5148]">{subtitle}</p>
+          <p className="text-xs leading-relaxed text-[#5E5148]">{subtitle}</p>
         </div>
         <ExternalLink
           className={`w-4 h-4 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
@@ -75,7 +75,7 @@ export function ExternalSourceCard({
   return (
     <div
       className={[
-        'rounded-lg border bg-white p-3.5 shadow-xs space-y-2.5',
+        'rounded-lg border bg-white p-4 shadow-xs space-y-2.5',
         isJp ? 'border-[#C2D6BC]' : 'border-[#B2D8DC]',
         className,
       ].join(' ')}
@@ -84,7 +84,7 @@ export function ExternalSourceCard({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={[
-              'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold',
+              'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold',
               isJp
                 ? 'bg-[#E6F0E3] text-[#334E30] border border-[#C2D6BC]'
                 : 'bg-[#E2F2F4] text-[#14525B] border border-[#B2D8DC]',
@@ -93,11 +93,11 @@ export function ExternalSourceCard({
             {licenseLabel}
           </span>
           {repositoryOrId && (
-            <span className="text-[10px] text-[#5E5148] truncate">{repositoryOrId}</span>
+            <span className="text-[11px] text-[#5E5148] truncate">{repositoryOrId}</span>
           )}
         </div>
-        <p className="text-xs font-semibold leading-snug text-[#2B211B]">{title}</p>
-        <p className="text-[11px] leading-snug text-[#5E5148]">{subtitle}</p>
+        <p className="text-sm font-semibold leading-snug text-[#2B211B]">{title}</p>
+        <p className="text-xs leading-relaxed text-[#5E5148]">{subtitle}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -106,14 +106,14 @@ export function ExternalSourceCard({
           target="_blank"
           rel="noopener noreferrer"
           className={[
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors',
+            'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors',
             isJp
               ? 'bg-[#4A6B46] text-white border-[#4A6B46] hover:bg-[#3A5737]'
               : 'bg-[#1E6F7A] text-white border-[#1E6F7A] hover:bg-[#14525B]',
           ].join(' ')}
         >
           <span>{primaryLinkLabel ?? '元データを見る'}</span>
-          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         </a>
         {secondaryUrl && (
           <a
@@ -121,14 +121,14 @@ export function ExternalSourceCard({
             target="_blank"
             rel="noopener noreferrer"
             className={[
-              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium border transition-colors',
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors',
               isJp
                 ? 'bg-white text-[#334E30] border-[#C2D6BC] hover:bg-[#E6F0E3]'
                 : 'bg-white text-[#14525B] border-[#B2D8DC] hover:bg-[#E2F2F4]',
             ].join(' ')}
           >
             <span>{secondaryLinkLabel ?? '関連ページ'}</span>
-            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         )}
       </div>

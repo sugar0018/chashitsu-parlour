@@ -186,9 +186,9 @@ export function OwnershipTrendChart() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
           <div>
             <h3 className="font-heading-jp jp-heading-wrap text-lg sm:text-xl font-semibold text-[#2B211B]">
-              1. 茶器と暮らしの道具の広まり（1675–1725年）
+              1. 茶器および関連家財の所有率推移（1675–1725年）
             </h3>
-            <p className="text-xs sm:text-[13px] text-[#5E5148] mt-1">{presetMeta.description}</p>
+            <p className="text-sm text-[#4A3E36] mt-1">{presetMeta.description}</p>
           </div>
 
           <button
@@ -203,7 +203,7 @@ export function OwnershipTrendChart() {
             ].join(' ')}
           >
             <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>できごと：{showMilestones ? '表示中' : '非表示'}</span>
+            <span>歴史的転機マーカー：{showMilestones ? '表示中' : '非表示'}</span>
           </button>
         </div>
 
@@ -363,7 +363,7 @@ export function OwnershipTrendChart() {
                   <span className="block text-xs font-bold tabular-nums text-[#6E4B3A]">
                     {milestone.year}年
                   </span>
-                  <span className="block text-[11px] font-medium text-[#2B211B] leading-snug mt-0.5">
+                  <span className="block text-xs font-medium text-[#2B211B] leading-snug mt-0.5">
                     {milestone.label}
                   </span>
                 </button>
@@ -372,7 +372,7 @@ export function OwnershipTrendChart() {
           </div>
 
           {selectedMilestone && (
-            <div className="mt-3 rounded-lg bg-white border border-[#DFD3C6] px-4 py-2.5 text-xs leading-relaxed text-[#4A3E36]">
+            <div className="mt-3 rounded-lg bg-white border border-[#DFD3C6] px-4 py-3 text-sm leading-relaxed text-[#4A3E36]">
               <span className="font-bold text-[#6E4B3A] mr-2">
                 {selectedMilestone.year}年：{selectedMilestone.label}
               </span>

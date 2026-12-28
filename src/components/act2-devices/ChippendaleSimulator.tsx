@@ -697,10 +697,10 @@ export function ChippendaleSimulator() {
           <span>イギリス｜家具カタログの工夫</span>
         </p>
         <h3 className="font-heading-jp jp-heading-wrap text-xl sm:text-2xl font-semibold text-[#2B211B] leading-snug">
-          チッペンデール予算シミュレーター
+          チッペンデール意匠伸縮シミュレーター
         </h3>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-[#5E5148]">
-          1754年の家具カタログには「飾りは省いてもよい」とあり、家の予算に合わせて注文できました。
+        <p className="text-sm leading-[1.8] text-[#4A3E36]">
+          1754年の家具意匠書『紳士と家具師の指針』は「装飾は任意で省略可能」と明記し、貴族向け図案を中流世帯の予算へ翻訳できる商業的柔軟性を備えていました。
         </p>
       </div>
 
@@ -716,7 +716,7 @@ export function ChippendaleSimulator() {
               aria-selected={active}
               onClick={() => setPlateId(item.id)}
               className={[
-                'px-3 py-1.5 rounded-full text-[11px] font-medium border transition-colors leading-snug',
+                'px-3 py-1.5 rounded-full text-xs font-medium border transition-colors leading-snug',
                 active
                   ? 'bg-[#1E6F7A] text-white border-[#1E6F7A] shadow-xs'
                   : 'bg-white text-[#14525B] border-[#B2D8DC] hover:bg-[#E2F2F4]',
@@ -729,22 +729,22 @@ export function ChippendaleSimulator() {
       </div>
 
       <div className="rounded-lg bg-white border border-[#B2D8DC] px-4 py-3 space-y-2 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <span className="font-semibold text-[#2B211B]">
             {plate.titleJa}
-            <span className="text-[#5E5148] font-normal ml-1.5">
+            <span className="text-[#5E5148] font-normal ml-1.5 text-xs">
               （{plate.titleEn} / {plate.plateNumber}）
             </span>
           </span>
-          <span className="font-semibold text-[#14525B]">
+          <span className="font-semibold text-[#14525B] text-xs">
             {middlingRatio < 35
               ? '貴族向け・豪華仕様'
               : middlingRatio < 70
                 ? '折衷仕様'
-                : '中流向け・シンプル仕様'}
+                : '中流向け・簡素仕様'}
           </span>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-[#5E5148]">
+        <div className="flex items-center gap-3 text-xs text-[#5E5148]">
           <button type="button" onClick={() => setMiddlingRatio(0)} className="hover:text-[#6E4B3A] font-medium shrink-0">
             豪華
           </button>
@@ -754,11 +754,11 @@ export function ChippendaleSimulator() {
             max={100}
             value={middlingRatio}
             onChange={(e) => setMiddlingRatio(Number(e.target.value))}
-            aria-label="豪華仕様からシンプル仕様へのスライダー"
+            aria-label="豪華仕様から簡素仕様へのスライダー"
             className="flex-1 h-2 rounded-lg appearance-none bg-[#E2F2F4] accent-[#1E6F7A] cursor-pointer"
           />
           <button type="button" onClick={() => setMiddlingRatio(100)} className="hover:text-[#1E6F7A] font-medium shrink-0">
-            シンプル
+            簡素
           </button>
         </div>
       </div>
@@ -780,30 +780,30 @@ export function ChippendaleSimulator() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.2 }}
-          className="rounded-lg bg-white border border-[#B2D8DC] p-4 space-y-2.5 text-xs shadow-xs"
+          className="rounded-lg bg-white border border-[#B2D8DC] p-4 sm:p-5 space-y-3 text-sm shadow-xs"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div
               className={[
-                'rounded-md p-2.5 border transition-colors',
-                middlingRatio < 50 ? 'bg-[#F5F0E8] border-[#8C624C]' : 'bg-[#FAF8F5] border-[#DFD3C6] opacity-70',
+                'rounded-md p-3 border transition-colors',
+                middlingRatio < 50 ? 'bg-[#F5F0E8] border-[#8C624C]' : 'bg-[#FAF8F5] border-[#DFD3C6] opacity-75',
               ].join(' ')}
             >
-              <p className="text-[10px] font-bold text-[#6E4B3A] mb-1">豪華仕様</p>
-              <p className="leading-relaxed text-[#4A3E36]">{plate.aristocraticSpec}</p>
+              <p className="text-xs font-bold text-[#6E4B3A] mb-1">貴族向け・豪華仕様</p>
+              <p className="text-xs sm:text-[13px] leading-[1.75] text-[#4A3E36]">{plate.aristocraticSpec}</p>
             </div>
             <div
               className={[
-                'rounded-md p-2.5 border transition-colors',
-                middlingRatio >= 50 ? 'bg-[#E2F2F4] border-[#1E6F7A]' : 'bg-[#FAF8F5] border-[#DFD3C6] opacity-70',
+                'rounded-md p-3 border transition-colors',
+                middlingRatio >= 50 ? 'bg-[#E2F2F4] border-[#1E6F7A]' : 'bg-[#FAF8F5] border-[#DFD3C6] opacity-75',
               ].join(' ')}
             >
-              <p className="text-[10px] font-bold text-[#14525B] mb-1">シンプル仕様</p>
-              <p className="leading-relaxed text-[#4A3E36]">{plate.middlingSpec}</p>
+              <p className="text-xs font-bold text-[#14525B] mb-1">中流向け・簡素仕様</p>
+              <p className="text-xs sm:text-[13px] leading-[1.75] text-[#4A3E36]">{plate.middlingSpec}</p>
             </div>
           </div>
-          <p className="pt-2 border-t border-[#E2F2F4] text-[#2B211B] leading-relaxed">
-            <strong className="text-[#14525B]">ポイント：</strong>
+          <p className="pt-2.5 border-t border-[#E2F2F4] text-sm text-[#2B211B] leading-[1.8]">
+            <strong className="text-[#14525B]">機能的要点：</strong>
             {plate.functionalHighlight}
           </p>
         </motion.div>
